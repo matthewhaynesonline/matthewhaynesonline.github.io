@@ -1,5 +1,5 @@
 {% assign projects = site.projects | sort: 'order' %}
-<div class="row row-cols-1 row-cols-md-2 g-5">
+<div class="row row-cols-1 row-cols-md-2 g-4 g-md-5">
   {% for project in projects %}
   <div class="col">
     <a class="project-card link-plain d-flex flex-column gap-2 h-100" href="{{ project.url | relative_url }}">

@@ -212,7 +212,7 @@
 
   .mobile-nav-icon {
     display: inline-block;
-    color: var(--text-faint, #696e72);
+    color: var(--text-faint, #63686c);
     font-size: 13px;
     transition: transform 0.2s ease-in-out;
   }
