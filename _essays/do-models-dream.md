@@ -2,8 +2,10 @@
 title: "Do Models Dream of <span class='text-primary'>Fascist</span> Sheep?"
 date: 2026-04-18
 layout: essay
+research: true
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/do-models-dream/fascist-party-hq.jpg"
+image: "/assets/images/do-models-dream/fascist-party-hq.jpg"
 yt_id: "xDg8kd9nopQ"
 gh_url: "https://github.com/matthewhaynesonline/Axiom"
 ---

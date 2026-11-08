@@ -3,6 +3,7 @@ layout: blog
 title: "Tokens All the Way Down"
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/tool-lie/tool-lie-banner.png"
+image: "/assets/images/tool-lie/tool-lie-banner.png"
 yt_id: "S5AirutgJi8"
 gh_url: "https://github.com/matthewhaynesonline/tool-lie"
 ---

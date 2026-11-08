@@ -1,0 +1,10 @@
+{% assign projects = site.projects | sort: 'order' %}
+<div class="callout-cards">
+  {% for project in projects %}
+  <a class="callout-card" href="{{ project.url | relative_url }}">
+    <div class="callout-kicker">Research{% if project.year %} / {{ project.year }}{% endif %}</div>
+    <div class="callout-title">{{ project.title | escape }}</div>
+    {% if project.abstract %}<p class="mb-0 mt-2">{{ project.abstract | escape }}</p>{% endif %}
+  </a>
+  {% endfor %}
+</div>

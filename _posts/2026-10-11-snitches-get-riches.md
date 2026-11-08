@@ -3,6 +3,7 @@ layout: blog
 title: "Snitches Get Riches?"
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/watermark/watermark-banner.png"
+image: "/assets/images/watermark/watermark-banner.png"
 yt_id: "-inCn9ibEtA"
 # gh_url: ""
 ---

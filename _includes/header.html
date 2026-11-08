@@ -1,13 +1,15 @@
 {% assign masthead_class = include.masthead_class | default: "" %}
 <header class="masthead {{ masthead_class }}">
-  <div class="masthead-inner">
+  <div class="masthead-inner flex-wrap">
     {% unless include.hide_brand %}
     <a class="masthead-brand link-plain" href="/">Matthew Haynes</a>
     {% endunless %}
 
-    <div class="masthead-nav">
-      <a class="link-ui" href="/essays">Essays</a>
-      <a class="link-ui" href="/posts">Posts</a>
+    <div class="masthead-nav flex-wrap">
+      <a class="link-ui" href="{{ '/projects.html' | relative_url }}">Projects</a>
+      <a class="link-ui" href="{{ '/about/' | relative_url }}">About</a>
+      <a class="link-ui" href="{{ '/essays.html' | relative_url }}">Essays</a>
+      <a class="link-ui" href="{{ '/posts.html' | relative_url }}">Posts</a>
       <div data-svelte-component="Search"></div>
       <div data-svelte-component="ThemeToggle"></div>
     </div>

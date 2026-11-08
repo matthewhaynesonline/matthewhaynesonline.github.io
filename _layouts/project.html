@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}" data-bs-theme="auto">
+  {% include html_head.html %}
+  <body>
+    {% include header.html %}
+    <main class="page-frame">
+      <article class="mx-auto" style="max-width: var(--measure-read);">
+        <a class="back-link link-ui mb-3 d-inline-block" href="{{ '/projects.html' | relative_url }}">All projects</a>
+        <div class="listing-header">
+          <div class="t-kicker">Research project{% if page.year %} / {{ page.year }}{% endif %}</div>
+          <h1>{{ page.title | escape }}</h1>
+          {% if page.abstract %}<p class="listing-dek">{{ page.abstract | escape }}</p>{% endif %}
+        </div>
+        {% include blog_links.html %}
+        {{ content }}
+      </article>
+    </main>
+    {% include footer.html %}
+  </body>
+</html>

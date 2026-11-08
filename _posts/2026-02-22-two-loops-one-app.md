@@ -3,6 +3,7 @@ layout: blog
 title: "What If Python Code Could Run Like Rust?"
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/pyper/pyper-banner.png"
+image: "/assets/images/pyper/pyper-banner.png"
 yt_id: "u8VYgITTsnw"
 gh_url: "https://github.com/matthewhaynesonline/Pyper"
 ---

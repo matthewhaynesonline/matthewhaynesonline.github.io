@@ -3,6 +3,7 @@ layout: blog
 title: "3 Levels of Rust Debugging and Profiling"
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/rust-debugging/rust-debugging-banner.png"
+image: "/assets/images/rust-debugging/rust-debugging-banner.png"
 yt_id: "gXbNs0dhvB0"
 gh_url: "https://github.com/matthewhaynesonline/rust-debugging-notes"
 ---

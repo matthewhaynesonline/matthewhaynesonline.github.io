@@ -7,6 +7,9 @@ timezone: America/New_York
 kramdown:
   auto_ids: true
 collections:
+  projects:
+    output: true
+    permalink: /projects/:path.html
   essays:
     output: true
 exclude:

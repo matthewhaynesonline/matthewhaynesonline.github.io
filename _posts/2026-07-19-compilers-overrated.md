@@ -1,8 +1,10 @@
 ---
 layout: blog
 title: "Compilers are Overrated"
+research: true
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/crap/crap-banner.png"
+image: "/assets/images/crap/crap-banner.png"
 yt_id: "55IBMzFQNYU"
 gh_url: "https://github.com/matthewhaynesonline/crap-public"
 ---

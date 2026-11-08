@@ -1,8 +1,27 @@
-{% if page.yt_id or page.gh_url %}
+{% if page.yt_id or page.gh_url or page.paper_url or page.weights_url or page.demo_url %}
 <div class="callout-cards">
+  {% if page.paper_url %}
+  <a class="callout-card" href="{{ page.paper_url | escape }}">
+    <div class="callout-kicker">Paper</div>
+    <div class="callout-title">Technical report (PDF)</div>
+  </a>
+  {% endif %}
+  {% if page.weights_url %}
+  <a class="callout-card" href="{{ page.weights_url | escape }}">
+    <div class="callout-kicker">Weights</div>
+    <div class="callout-title">Released model and model card</div>
+  </a>
+  {% endif %}
+  {% if page.demo_url %}
+  <a class="callout-card" href="{{ page.demo_url | escape }}">
+    <div class="callout-kicker">Demo</div>
+    <div class="callout-title">Open the browser demo</div>
+    {% if page.demo_note %}<p class="mb-0 mt-2">{{ page.demo_note | escape }}</p>{% endif %}
+  </a>
+  {% endif %}
   {% if page.yt_id %}
   <a class="callout-card" href="https://youtu.be/{{ page.yt_id }}">
-    <div class="callout-kicker callout-kicker--accent">▶ Watch</div>
+    <div class="callout-kicker callout-kicker--accent">&#9654; Watch</div>
     <div class="callout-title">The video companion</div>
     <div class="callout-url">youtu.be/{{ page.yt_id }}</div>
   </a>

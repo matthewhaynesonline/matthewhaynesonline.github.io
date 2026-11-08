@@ -8,7 +8,8 @@ title: "Research and projects"
   <section class="hero">
     <h1 class="hero-name t-signature">Matthew Haynes</h1>
 
-    <div class="hero-tagline">Code &amp; Content</div>
+    <div class="hero-tagline">Experiments in model behavior and evaluation</div>
+    <p>I build small experiments, publish the artifacts and explain what the results support. Start with CRAP's executable-byte generation or Axiom's embedding-model comparisons.</p>
 
     <div class="hero-actions">
       <a class="pill-btn pill-btn--primary pill-btn--plain" href="https://www.youtube.com/@matthewhaynesonline">YouTube ↗</a>
@@ -17,11 +18,19 @@ title: "Research and projects"
     </div>
   </section>
 
+  <section class="home-section" aria-labelledby="research-heading">
+    <div class="section-head">
+      <h2 id="research-heading" class="section-label t-kicker">Research projects</h2>
+      <a class="section-more" href="{{ '/projects.html' | relative_url }}">All projects</a>
+    </div>
+    {% include project_cards.html %}
+  </section>
+
   <!-- Featured essay -->
   <section class="home-section">
     <div class="section-head mb-4">
       <div class="section-label t-kicker">Featured essay</div>
-      <a class="section-more" href="/essays">All essays →</a>
+      <a class="section-more" href="{{ '/essays.html' | relative_url }}">All essays &rarr;</a>
     </div>
 
     {% for post in site.essays limit:1 %}
@@ -54,11 +63,14 @@ title: "Research and projects"
   <section class="home-section">
     <div class="section-head">
       <div class="section-label t-kicker">Latest posts</div>
-      <a class="section-more" href="/posts">All posts →</a>
+      <a class="section-more" href="{{ '/posts.html' | relative_url }}">All posts &rarr;</a>
     </div>
 
     <ul class="index-list">
-      {% for post in site.posts limit:3 %}
+      {% assign research_posts = site.posts | where: 'research', true %}
+      {% assign other_posts = site.posts | where_exp: 'post', 'post.research != true' %}
+      {% assign ordered_posts = research_posts | concat: other_posts %}
+      {% for post in ordered_posts limit:3 %}
       <li>
         {% include post_teaser.html %}
       </li>

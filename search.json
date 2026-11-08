@@ -1,27 +1,17 @@
 ---
 layout: none
 ---
+{% assign records = site.projects | concat: site.posts | concat: site.essays %}
 [
-  {% for post in site.posts %}
+  {% for record in records %}
     {
-      "title"    : "{{ post.title | strip_html | escape }}",
-      "kind"     : "Post",
-      "category" : "{{ post.category }}",
-      "tags"     : "{{ post.tags | join: ', ' }}",
-      "url"      : "{{ site.baseurl }}{{ post.url }}",
-      "date"     : "{{ post.date | date: '%B %d, %Y' }}",
-      "excerpt"  : {{ post.excerpt | strip_html | strip_newlines | jsonify }}
-    } {% unless forloop.last %},{% endunless %}
-  {% endfor %},
-  {% for post in site.essays %}
-    {
-      "title"    : "{{ post.title | strip_html | escape }}",
-      "kind"     : "Essay",
-      "category" : "{{ post.category }}",
-      "tags"     : "{{ post.tags | join: ', ' }}",
-      "url"      : "{{ site.baseurl }}{{ post.url }}",
-      "date"     : "{{ post.date | date: '%B %d, %Y' }}",
-      "excerpt"  : {{ post.excerpt | strip_html | strip_newlines | jsonify }}
-    } {% unless forloop.last %},{% endunless %}
+      "title": {{ record.title | strip_html | jsonify }},
+      "kind": {% if record.collection == 'projects' %}"Project"{% elsif record.collection == 'essays' %}"Essay"{% else %}"Post"{% endif %},
+      "category": {{ record.category | default: '' | jsonify }},
+      "tags": {{ record.tags | join: ', ' | jsonify }},
+      "url": {{ record.url | relative_url | jsonify }},
+      "date": {{ record.date | date: '%B %d, %Y' | jsonify }},
+      "excerpt": {{ record.abstract | default: record.excerpt | strip_html | strip_newlines | jsonify }}
+    }{% unless forloop.last %},{% endunless %}
   {% endfor %}
 ]
