@@ -7,7 +7,7 @@ yt_id: "55IBMzFQNYU"
 gh_url: "https://github.com/matthewhaynesonline/crap-public"
 ---
 
-/s
+CRAP v1.1, a LoRA on Gemma-4-E2B-it, passes 20 of 23 items (87.0%) for programs that print a short string and/or exit with a code as raw Linux x86-64 ELF bytes. This legacy validation split also guided checkpoint selection and corpus development; it is not an untouched final test. Separately, it passes 26 of 40 out of distribution novel-string items (65%). These are small evaluation sets, using greedy decoding at f16, not a measure of arbitrary programs or browser-demo performance. [Technical report, sections 7-9](https://github.com/matthewhaynesonline/crap-public/blob/main/paper/paper.pdf).
 
 <!--more-->
 

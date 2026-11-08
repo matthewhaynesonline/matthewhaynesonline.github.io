@@ -1,6 +1,6 @@
 ---
 layout: home
-title: "Hello"
+title: "Research and projects"
 ---
 
 <div class="page-frame">
