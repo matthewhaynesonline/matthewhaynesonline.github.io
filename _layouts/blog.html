@@ -2,28 +2,16 @@
 <html lang="{{ site.lang | default: "en-US" }}" data-bs-theme="auto">
   {% include html_head.html %}
   <body>
-    {% comment %}
-      Like the essay hero: the smoky masthead sits on top of the banner
-      image (when present) and fades down into the page surface.
-    {% endcomment %}
-    {% if page.banner_img %}
-    <div class="post-hero">
-      {% include banner_img.html %}
-      {% include header.html masthead_class="masthead--smoke" %}
-    </div>
-    {% else %}
-    {% include header.html masthead_class="masthead--smoke" %}
-    {% endif %}
+    {% include header.html %}
+    {% include banner_img.html %}
 
-    <div class="container-fluid mt-2">
-      <div class="row">
-        <div class="col">
-          <a class="back-link link-ui mb-3 d-inline-block" href="/posts">← Posts</a>
-        </div>
-      </div>
+    {% capture post_header %}
+    <div class="mb-5">
+      {% include title_date.html %}
     </div>
+    {% endcapture %}
 
-    {% include two_column_content.html show_title=true container_class="container-fluid main-container pt-0" %}
+    {% include reading_layout.html back_url="/posts" back_label="← Posts" header=post_header body=content body_class="article-body" %}
 
     {% include footer.html %}
   </body>

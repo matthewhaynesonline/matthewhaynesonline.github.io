@@ -1,15 +1,18 @@
 {% assign masthead_class = include.masthead_class | default: "" %}
 <header class="masthead {{ masthead_class }}">
-  <div class="masthead-inner flex-wrap">
+  <div class="page-frame d-flex flex-wrap align-items-center column-gap-4 row-gap-2 py-3">
     {% unless include.hide_brand %}
-    <a class="masthead-brand link-plain" href="/">Matthew Haynes</a>
+    <a class="masthead-brand font-serif fw-semibold link-plain" href="/">Matthew Haynes</a>
     {% endunless %}
 
-    <div class="masthead-nav flex-wrap">
-      <a class="link-ui" href="{{ '/projects.html' | relative_url }}">Projects</a>
-      <a class="link-ui" href="{{ '/about/' | relative_url }}">About</a>
-      <a class="link-ui" href="{{ '/essays.html' | relative_url }}">Essays</a>
-      <a class="link-ui" href="{{ '/posts.html' | relative_url }}">Posts</a>
+    <nav class="d-flex flex-wrap align-items-center column-gap-4 row-gap-1 me-auto" aria-label="Main">
+      <a class="link-ui small fw-medium" href="{{ '/projects.html' | relative_url }}">Projects</a>
+      <a class="link-ui small fw-medium" href="{{ '/about/' | relative_url }}">About</a>
+      <a class="link-ui small fw-medium" href="{{ '/essays.html' | relative_url }}">Essays</a>
+      <a class="link-ui small fw-medium" href="{{ '/posts.html' | relative_url }}">Posts</a>
+    </nav>
+
+    <div class="d-flex align-items-center gap-2">
       <div data-svelte-component="Search"></div>
       <div data-svelte-component="ThemeToggle"></div>
     </div>

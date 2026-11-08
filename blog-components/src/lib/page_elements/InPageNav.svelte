@@ -88,7 +88,7 @@
 </script>
 
 {#if headings.length > 0}
-  <nav class="in-page-nav-wrapper d-none d-md-block" aria-label={title}>
+  <nav class="in-page-nav-wrapper d-none d-xl-block" aria-label={title}>
     {#if title}
       <div class="in-page-nav-title">{title}</div>
     {/if}
@@ -106,7 +106,7 @@
     <BackToTop scrollToTopCallback={reset} />
   </nav>
 
-  <div class="mobile-toc d-block d-md-none">
+  <div class="mobile-toc d-block d-xl-none">
     <details bind:this={detailsElement}>
       <summary>
         <span class="in-page-nav-title mobile-nav-title">{title}</span>
@@ -134,22 +134,13 @@
 {/if}
 
 <style>
+  /* Quiet rail: serif label, small sans items on a hairline track. No
+     opacity dimming; the muted ink alone has to clear 4.5:1. */
   .in-page-nav-title {
-    font-family: var(--font-mono, monospace);
-    font-size: 12px;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--text-faint, #9b958c);
-    margin-bottom: 16px;
-  }
-
-  .in-page-nav-wrapper {
-    opacity: 0.6;
-    transition: opacity 300ms ease-out;
-  }
-
-  .in-page-nav-wrapper:hover {
-    opacity: 1;
+    font-family: var(--font-display, serif);
+    font-size: 15px;
+    color: var(--text-muted, #5f6468);
+    margin-bottom: 10px;
   }
 
   .in-page-nav-list {
@@ -158,6 +149,10 @@
     padding: 0;
     display: flex;
     flex-direction: column;
+  }
+
+  .in-page-nav-wrapper .in-page-nav-list {
+    border-left: 1px solid var(--border-hairline, #dddad2);
   }
 
   .nav-item.level-3 {
@@ -169,33 +164,30 @@
 
   .nav-link {
     display: block;
-    font-family: var(--font-mono, monospace);
-    font-size: 14px;
-    line-height: 1.45;
-    padding: 8px 0 8px 12px;
+    margin-left: -1px;
+    font-size: 13.5px;
+    line-height: 1.35;
+    padding: 5px 0 5px 14px;
     border-left: 2px solid transparent;
-    color: var(--text-ui, #57544c);
+    color: var(--text-muted, #5f6468);
     text-decoration: none;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
     transition:
       color 0.15s ease,
       border-color 0.15s ease;
   }
 
   .nav-link:hover {
-    color: var(--accent, #c4362b);
+    color: var(--accent, #c42b3a);
   }
 
   .nav-link.active {
-    color: var(--accent, #c4362b);
-    border-left-color: var(--accent, #c4362b);
+    color: var(--accent, #c42b3a);
+    border-left-color: var(--accent, #c42b3a);
   }
 
   /* --- Mobile: tap-to-open disclosure --- */
   .mobile-toc {
-    border: 1px solid var(--border-hairline, #ddd6c8);
+    border: 1px solid var(--border-hairline, #dddad2);
     border-radius: 9px;
     padding: 14px 16px;
   }
@@ -214,13 +206,13 @@
   }
 
   .mobile-nav-title {
-    color: var(--text-ui, #57544c);
+    color: var(--text-ui, #5f6468);
     margin-bottom: 0;
   }
 
   .mobile-nav-icon {
     display: inline-block;
-    color: var(--text-faint, #9b958c);
+    color: var(--text-faint, #696e72);
     font-size: 13px;
     transition: transform 0.2s ease-in-out;
   }

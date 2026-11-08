@@ -1,10 +1,17 @@
 {% assign projects = site.projects | sort: 'order' %}
-<div class="callout-cards">
+<div class="row row-cols-1 row-cols-md-2 g-5">
   {% for project in projects %}
-  <a class="callout-card" href="{{ project.url | relative_url }}">
-    <div class="callout-kicker">Research{% if project.year %} / {{ project.year }}{% endif %}</div>
-    <div class="callout-title">{{ project.title | escape }}</div>
-    {% if project.abstract %}<p class="mb-0 mt-2">{{ project.abstract | escape }}</p>{% endif %}
-  </a>
+  <div class="col">
+    <a class="project-card link-plain d-flex flex-column gap-2 h-100" href="{{ project.url | relative_url }}">
+      {% if project.image %}
+      <div class="ratio ratio-16x9 rounded-3 overflow-hidden border mb-2">
+        <img class="object-fit-cover" src="{{ project.image | relative_url }}" alt="" />
+      </div>
+      {% endif %}
+      <div class="t-kicker">Research{% if project.year %} / {{ project.year }}{% endif %}</div>
+      <div class="project-card-title font-serif fw-semibold">{{ project.title | escape }}</div>
+      {% if project.abstract %}<p class="text-body-secondary mb-0">{{ project.abstract | escape }}</p>{% endif %}
+    </a>
+  </div>
   {% endfor %}
 </div>

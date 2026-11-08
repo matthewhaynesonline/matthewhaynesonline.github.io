@@ -1,42 +1,40 @@
 // =============================================================================
 // Studio Haynes — Bootstrap variable overrides
-// Warm print-magazine editorial system: cream paper, warm ink, cinnabar accent.
-// Raw palette values live in _editorial.scss as CSS custom properties; these
-// Bootstrap variables are kept in sync so BS components blend in.
+// Direction A ("Paper"): warm paper ground and slate ink in light, the slate
+// ground in dark, one red accent. Raw palette values live in _editorial.scss
+// as CSS custom properties; these Bootstrap variables are kept in sync so BS
+// components and utilities blend in.
 // =============================================================================
 
 // --- Accent ---
-$primary: #c4362b; // cinnabar
+$primary: #c42b3a;
 
-// --- Light: paper & ink ---
-$body-bg: #f4f1ea; // paper
-$body-color: #2a2825; // ink soft (prose)
-$body-secondary-color: #57544c; // warm-600
-$body-tertiary-color: #76716a; // warm-500
-$body-emphasis-color: #1c1b19; // ink
+// --- Light: paper & slate ink ---
+$body-bg: #f6f5f1; // paper
+$body-color: #22272b; // ink
+$body-secondary-color: #5f6468; // muted
+$body-tertiary-color: #696e72; // faint (still 4.5:1 on paper)
+$body-emphasis-color: #22272b;
 
-$border-color: #ddd6c8; // line
+$border-color: #dddad2; // rule
 
-// Warm subtle surfaces (cards, alerts, form controls, badges)
-$light: #efe9dd;
-$dark: #1c1b19;
-$body-secondary-bg: #e9e3d5;
-$body-tertiary-bg: #efe9dd;
-$body-secondary-bg-dark: #2a2620;
-$body-tertiary-bg-dark: #221f19;
+// Paper-toned subtle surfaces (cards, alerts, form controls, badges)
+$light: #eae7df;
+$dark: #22272b;
+$body-secondary-bg: #eae7df;
+$body-tertiary-bg: #f0eee8;
+$body-secondary-bg-dark: #2c3238;
+$body-tertiary-bg-dark: #272c31;
 
-// --- Dark: warm slate (never cool gray) ---
-$body-bg-dark: #181612;
-$body-color-dark: #ece6d8;
-$body-secondary-color-dark: #968f80;
-$body-tertiary-color-dark: #968f80;
-$body-emphasis-color-dark: #f3eee2;
-$border-color-dark: #322e27;
-$link-color-dark: #df5247; // cinnabar bright
-$link-hover-color-dark: #df5247;
-
-$callout-bg: #c55b65;
-$callout-accent: #560009;
+// --- Dark: slate ---
+$body-bg-dark: #22272b;
+$body-color-dark: #f3f1ea;
+$body-secondary-color-dark: #a7acb0;
+$body-tertiary-color-dark: #959a9f;
+$body-emphasis-color-dark: #f3f1ea;
+$border-color-dark: #3a4147;
+$link-color-dark: #f0707c;
+$link-hover-color-dark: #f0707c;
 
 // --- Type ---
 $font-family-serif: "Newsreader", Georgia, "Times New Roman", serif;
@@ -65,10 +63,10 @@ $font-family-base: $font-family-sans-serif;
 $font-family-word-mark: "Dynalight", "Snell Roundhand", "Brush Script MT",
   cursive;
 
-$font-size-base: 1.25rem; // 20px — article reading size
+$font-size-base: 1.125rem; // 18px — article reading size
 
 $headings-font-family: $font-family-serif;
-$headings-font-weight: 500;
+$headings-font-weight: 600;
 
 $spacer: 1rem;
 
@@ -83,6 +81,35 @@ $paragraph-margin-bottom: 1.75rem;
 $hr-margin-y: $spacer * 2.75;
 
 $h1-font-size: $font-size-base * 2.25;
+
+// The home name. Bootstrap's display sizes scale with RFS, so "hero" shrinks
+// on phones without a hand-written clamp().
+$display-font-sizes: (
+  1: 5rem,
+  2: 4.5rem,
+  3: 4rem,
+  4: 3.5rem,
+  5: 3rem,
+  6: 2.5rem,
+  "hero": 9.5rem,
+);
+$display-font-family: $font-family-serif;
+
+// Figure captions: smaller sans under the figure.
+$figure-caption-font-size: 0.875rem;
+
+// Adds .font-serif next to Bootstrap's .font-monospace, so markup sets the
+// serif roles (name, titles, ledes) with a utility instead of a new class.
+$utilities: (
+  "font-family": (
+    property: font-family,
+    class: font,
+    values: (
+      monospace: var(--bs-font-monospace),
+      serif: $font-family-serif,
+    ),
+  ),
+);
 
 // --- Radii (5 tags / 8 blocks / 12 cards / 14 modals / pill buttons) ---
 $border-radius: 8px;

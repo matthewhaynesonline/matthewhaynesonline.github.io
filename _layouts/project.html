@@ -3,18 +3,25 @@
   {% include html_head.html %}
   <body>
     {% include header.html %}
-    <main class="page-frame">
-      <article class="mx-auto" style="max-width: var(--measure-read);">
-        <a class="back-link link-ui mb-3 d-inline-block" href="{{ '/projects.html' | relative_url }}">All projects</a>
-        <div class="listing-header">
-          <div class="t-kicker">Research project{% if page.year %} / {{ page.year }}{% endif %}</div>
-          <h1>{{ page.title | escape }}</h1>
-          {% if page.abstract %}<p class="listing-dek">{{ page.abstract | escape }}</p>{% endif %}
-        </div>
-        {% include blog_links.html %}
-        {{ content }}
-      </article>
+
+    {% capture project_header %}
+    <div class="article-header mb-5">
+      <div class="t-kicker mb-3">Research project{% if page.year %} / {{ page.year }}{% endif %}</div>
+      <h1 class="article-title">{{ page.title | escape }}</h1>
+    </div>
+    {% endcapture %}
+
+    {% comment %} The abstract opens the body so it takes the post lede style. {% endcomment %}
+    {% capture project_body %}
+    {% if page.abstract %}<p>{{ page.abstract | escape }}</p>{% endif %}
+    {% include blog_links.html %}
+    {{ content }}
+    {% endcapture %}
+
+    <main>
+      {% include reading_layout.html back_url="/projects.html" back_label="All projects" header=project_header body=project_body body_class="article-body" %}
     </main>
+
     {% include footer.html %}
   </body>
 </html>

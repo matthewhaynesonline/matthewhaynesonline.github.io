@@ -1,0 +1,39 @@
+{% comment %}
+  Reading page shared by posts, essays and projects.
+
+  From xl up, the "On this page" rail (col-xl-2) is pinned to the window's
+  left edge while the reader scrolls, and the reading column (col-xl-8) is
+  centered in the viewport: the unused 2/12 on the right balances the rail.
+  Below xl the rail stacks above the text and InPageNav shows its tap-to-open
+  disclosure instead.
+
+  Params: back_url / back_label (optional link above the nav), header (HTML
+  above the body), body (the page HTML), body_class, after (HTML after it).
+{% endcomment %}
+<div class="container-fluid pt-4 pt-md-5">
+  <div class="row">
+    <aside class="col-12 col-xl-2 ps-xl-2 mb-4 mb-xl-0">
+      <div class="reading-rail sticky-xl-top overflow-y-auto pt-xl-4">
+        {% if include.back_url %}
+        <a class="d-inline-block small fw-medium mb-3 mb-xl-4" href="{{ include.back_url }}">{{ include.back_label }}</a>
+        {% endif %}
+        <div id="in-page-nav" data-svelte-component="InPageNav"></div>
+      </div>
+    </aside>
+
+    <div class="col-12 col-xl-8">
+      <article id="main-content" class="mx-auto">
+        {{ include.header }}
+
+        <div class="{{ include.body_class }}">
+          {{ include.body }}
+        </div>
+
+        {{ include.after }}
+
+        <div class="mb-3" data-svelte-component="BackToTop"></div>
+        {% include page_prev_next.html %}
+      </article>
+    </div>
+  </div>
+</div>

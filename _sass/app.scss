@@ -37,12 +37,69 @@ code.highlighter-rouge {
   font-family: var(--font-mono);
 }
 
+// Callout: a Bootstrap .card on the raised paper surface. Content opens with
+// a bold run-in label (<strong>Label.</strong> ...), set in full ink.
 .text-bg-callout {
-  color: $body-color-dark !important;
-  background-color: $callout-bg !important;
+  --#{$prefix}card-bg: var(--surface-raised);
+  --#{$prefix}card-color: var(--text-body);
+  --#{$prefix}card-border-width: 0;
+  --#{$prefix}card-border-radius: 10px;
+  font-size: 1rem;
+  margin-bottom: $paragraph-margin-bottom;
 
-  a {
-    color: $callout-accent;
+  strong {
+    color: var(--text-strong);
+  }
+}
+
+// Figures (Bootstrap .figure / .figure-img / .figure-caption). A wide figure
+// breaks out of the reading column; its caption stays at the column's width.
+// Bootstrap has no breakout helper, so the width and the negative left margin
+// are computed here. Below lg the column already spans the viewport. At xl
+// the cap is the 8/12 reading column, so a figure never runs under the rail.
+.figure-wide {
+  --figure-width: 100%;
+  display: block;
+  width: var(--figure-width);
+  margin-left: calc((100% - var(--figure-width)) / 2);
+  margin-bottom: $paragraph-margin-bottom;
+
+  @include media-breakpoint-up(lg) {
+    --figure-width: min(var(--measure-wide), 100vw - 6rem);
+  }
+
+  @include media-breakpoint-up(xl) {
+    --figure-width: min(var(--measure-wide), 66.666vw - #{$grid-gutter-width});
+  }
+
+  .figure-caption {
+    max-width: var(--measure-read);
+    margin: 0.875rem auto 0;
+    line-height: 1.5;
+
+    strong {
+      color: var(--text-strong);
+    }
+  }
+}
+
+// Tables: tabular figures, and an optional highlighted column for the
+// subject of the comparison (.table-highlight-col-2 ... -6), the column
+// counterpart of Bootstrap's .table-active row state.
+.table {
+  font-variant-numeric: tabular-nums;
+}
+
+@for $column from 2 through 6 {
+  .table-highlight-col-#{$column} > :not(caption) > tr > :nth-child(#{$column}) {
+    --#{$prefix}table-bg-state: var(--highlight);
+    font-weight: $font-weight-semibold;
+    border-left: 1.5px solid var(--accent);
+    border-right: 1.5px solid var(--accent);
+  }
+
+  .table-highlight-col-#{$column} > thead > tr:first-child > :nth-child(#{$column}) {
+    border-top: 1.5px solid var(--accent);
   }
 }
 
@@ -87,67 +144,22 @@ img.img-fluid {
 // Reading pages
 // =============================================================================
 
+// Layout lives in _includes/reading_layout.html (Bootstrap grid + sticky
+// utility). The column width is the one value the grid can't express.
 #main-content {
   max-width: var(--measure-read);
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+}
 
-  // Compensate for the nav column to optically center in the viewport.
-  @include media-breakpoint-up(md) {
-    margin-left: 0;
-  }
-
-  @include media-breakpoint-up(lg) {
-    margin-left: 2%;
-  }
-
+// The pinned rail scrolls on its own when its contents run past the window.
+.reading-rail {
   @include media-breakpoint-up(xl) {
-    margin-left: 7%;
+    max-height: 100vh;
   }
-}
-
-#in-page-nav {
-  @include media-breakpoint-up(md) {
-    position: sticky;
-    top: 3rem;
-    right: 0;
-    z-index: 2;
-    height: calc(100vh - 5rem);
-    overflow-y: auto;
-  }
-}
-
-.back-link {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
 }
 
 // =============================================================================
-// Post banner — wide strip that fades into the page surface
+// Post banner — wide strip under the masthead that fades into the page
 // =============================================================================
-
-// Wraps the banner + smoky masthead so the nav overlays the image and
-// blends down into the page (same treatment as the essay hero).
-.post-hero {
-  position: relative;
-
-  .masthead {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1;
-  }
-
-  // Keep the strip tall enough that the overlaid nav stays on the image
-  // even at narrow widths.
-  .banner {
-    min-height: 110px;
-  }
-}
 
 .banner {
   width: 100%;
@@ -220,13 +232,5 @@ img.img-fluid {
     transform-origin: left center !important;
     max-width: 100% !important;
     transform: none !important;
-  }
-}
-
-.main-container {
-  padding-top: 2rem;
-
-  @include media-breakpoint-up(md) {
-    padding-top: 3rem;
   }
 }
