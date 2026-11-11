@@ -185,6 +185,15 @@
     border-left-color: var(--accent, #c42b3a);
   }
 
+  /* Same 2px accent outline as the summary. Bootstrap's faint 25% shadow
+     is under 3:1, so drop it. The outline sits inside the link box because
+     the mobile dropdown's overflow would clip an outer one. */
+  .nav-link:focus-visible {
+    outline: 2px solid var(--accent, #c42b3a);
+    outline-offset: -2px;
+    box-shadow: none;
+  }
+
   /* --- Mobile: tap-to-open disclosure --- */
   .mobile-toc {
     border: 1px solid var(--border-hairline, #dddad2);
