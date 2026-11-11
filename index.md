@@ -14,7 +14,7 @@ title: "Research and projects"
   </section>
 
   <section class="home-section border-bottom" aria-labelledby="research-heading">
-    <div class="section-head">
+    <div class="section-head d-flex align-items-baseline justify-content-between">
       <h2 id="research-heading" class="t-kicker mb-0">Research projects</h2>
       <a class="section-more" href="{{ '/projects.html' | relative_url }}">All projects</a>
     </div>
@@ -23,7 +23,7 @@ title: "Research and projects"
 
   <!-- Featured essay -->
   <section class="home-section border-bottom">
-    <div class="section-head">
+    <div class="section-head d-flex align-items-baseline justify-content-between">
       <div class="t-kicker">Featured essay</div>
       <a class="section-more" href="{{ '/essays.html' | relative_url }}">All essays &rarr;</a>
     </div>
@@ -58,7 +58,7 @@ title: "Research and projects"
 
   <!-- Latest posts -->
   <section class="home-section">
-    <div class="section-head mb-2">
+    <div class="section-head d-flex align-items-baseline justify-content-between mb-2">
       <div class="t-kicker">Latest posts</div>
       <a class="section-more" href="{{ '/posts.html' | relative_url }}">All posts &rarr;</a>
     </div>

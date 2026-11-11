@@ -50,6 +50,13 @@ code.highlighter-rouge {
   strong {
     color: var(--text-strong);
   }
+
+  // A linked run-in label keeps the link cue (accent, underlined); accent
+  // clears 4.5:1 on the raised surface in both themes.
+  a > strong {
+    color: var(--accent);
+    text-decoration: underline;
+  }
 }
 
 // Figures (Bootstrap .figure / .figure-img / .figure-caption). A wide figure
@@ -59,7 +66,6 @@ code.highlighter-rouge {
 // the cap is the 8/12 reading column, so a figure never runs under the rail.
 .figure-wide {
   --figure-width: 100%;
-  display: block;
   width: var(--figure-width);
   margin-left: calc((100% - var(--figure-width)) / 2);
   margin-bottom: $paragraph-margin-bottom;

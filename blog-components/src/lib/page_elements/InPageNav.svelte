@@ -194,11 +194,16 @@
 
   summary {
     list-style: none;
-    outline: none;
     display: flex;
     align-items: center;
     justify-content: space-between;
     cursor: pointer;
+  }
+
+  summary:focus-visible {
+    outline: 2px solid var(--accent, #c42b3a);
+    outline-offset: 4px;
+    border-radius: 4px;
   }
 
   summary::-webkit-details-marker {

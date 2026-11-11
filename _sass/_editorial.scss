@@ -93,6 +93,8 @@
 
 // Quiet section kicker: small sans caps in the muted ink.
 .t-kicker {
+  // Headings default to the serif (Bootstrap); the kicker is always body sans.
+  font-family: var(--#{$prefix}body-font-family);
   font-size: 13px;
   font-weight: 600;
   letter-spacing: 0.08em;
@@ -300,19 +302,15 @@
 // =============================================================================
 
 .section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
   margin-bottom: 28px;
 
   .section-more {
     font-size: 15px;
     color: var(--accent);
     text-decoration: none;
-    transition: opacity 0.15s ease;
-
+    // Hover cue is an underline: dimming the accent dropped it below 4.5:1.
     &:hover {
-      opacity: 0.65;
+      text-decoration: underline;
     }
   }
 }
@@ -509,8 +507,6 @@
 
 .article-header {
   .article-meta {
-    display: flex;
-    flex-wrap: wrap;
     gap: 10px 14px;
     margin-top: 14px;
   }
@@ -520,7 +516,6 @@
     line-height: 1.12;
     letter-spacing: -0.01em;
     color: var(--text-strong);
-    margin: 0;
   }
 }
 

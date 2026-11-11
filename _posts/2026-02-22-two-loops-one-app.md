@@ -591,7 +591,7 @@ Python stays clean and simple. Rust handles the all the hard stuff. Neither side
 
 Let's find out if all that effort was even worth it. I should mention that benchmarks, especially the simple ones for this project, never really tell the full story. However, I do think these benchmarks are useful as a rough gauge.
 
-<figure class="figure figure-wide">
+<figure class="figure figure-wide d-block">
 <img class="figure-img img-fluid rounded-3 w-100 mb-0" src='{{"/assets/images/pyper/charts-only-py.png"  | relative_url }}'  alt="Benchmark">
 </figure>
 
@@ -601,7 +601,7 @@ Huh? What about Go and pure Rust?
 
 Well...
 
-<figure class="figure figure-wide">
+<figure class="figure figure-wide d-block">
 <img class="figure-img img-fluid rounded-3 w-100 mb-0" src='{{"/assets/images/pyper/charts-full.png"  | relative_url }}'  alt="Benchmark">
 </figure>
 
