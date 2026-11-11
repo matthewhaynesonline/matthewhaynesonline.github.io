@@ -194,6 +194,15 @@
     box-shadow: none;
   }
 
+  /* The rail's -1px margin overlays its hairline track. The dropdown has no
+     track and clips at its own left edge, so that 1px would cut the inset
+     focus outline. Pull the margin and give the 1px back to the padding so
+     the text stays put; the active marker moves 1px right. */
+  .mobile-nav-dropdown .nav-link {
+    margin-left: 0;
+    padding-left: 13px;
+  }
+
   /* --- Mobile: tap-to-open disclosure --- */
   .mobile-toc {
     border: 1px solid var(--border-hairline, #dddad2);
