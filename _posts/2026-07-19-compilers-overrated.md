@@ -4,6 +4,7 @@ title: "Compilers are Overrated"
 project: crap
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/crap/crap-banner.png"
+banner_position: "right"
 image: "/assets/images/crap/crap-banner.png"
 yt_id: "55IBMzFQNYU"
 gh_url: "https://github.com/matthewhaynesonline/crap-public"
