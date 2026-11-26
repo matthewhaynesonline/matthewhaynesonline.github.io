@@ -52,7 +52,7 @@ And here's what that looks like with a "popup" tool:
 
 <figure class="figure d-block mb-4">
 <div id="tool-call-demo-dialog" data-svelte-component="ToolDemoDialog"></div>
-<figcaption class="figure-caption"><strong>A tool call, step by step.</strong> The payloads are scripted: the model's response is only JSON naming <code>display_dialog</code> and shows the harness parsing the JSON and calling the function.</figcaption>
+<figcaption class="figure-caption"><strong>A tool call, step by step.</strong> The payloads are scripted: the model's response is only JSON naming <code>display_dialog</code>; the harness trace shows the JSON being parsed and the function called.</figcaption>
 </figure>
 
 ```py

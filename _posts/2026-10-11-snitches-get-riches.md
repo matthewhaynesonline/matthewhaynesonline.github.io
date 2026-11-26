@@ -225,7 +225,7 @@ Then they run the detector across millions of human documents, take the ones it 
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="PangramMirrorMining"></div>
-<figcaption class="figure-caption"><strong>How a Pangram style detector is trained.</strong> <code>mirror pairs</code> shows human passages beside model twins on the same topic; <code>hard negative mining</code> retrains on human documents it wrongly flagged. The rates are illustrative only, not Pangram's numbers.</figcaption>
+<figcaption class="figure-caption"><strong>How a Pangram style detector is trained.</strong> <code>mirror pairs</code> shows human passages beside model twins on the same topic; <code>hard-negative mining</code> retrains on human documents it wrongly flagged. The rates are illustrative only, not Pangram's numbers.</figcaption>
 </figure>
 
 And it works pretty dang well. Pangram's [latest technical report](https://arxiv.org/abs/2607.27183) claims a false positive rate of 0.0041%. Mind you, that's self reported, but an [independent audit](https://www.nber.org/papers/w34223) of the previous version found Pangram had near zero error rates and was the only detector tested that could hold a strict false positive cap without giving up accuracy.
