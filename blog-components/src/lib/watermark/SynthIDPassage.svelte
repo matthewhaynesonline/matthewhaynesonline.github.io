@@ -100,7 +100,7 @@
 </script>
 
 <div class="card wm-card" use:arrowNav={{ prev: stepPrev, next: stepNext }}>
-  <div class="card-header d-flex justify-content-between align-items-center">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center row-gap-2">
     <h5 class="mb-0 font-monospace">synthid watermarking</h5>
 
     <div class="d-flex align-items-center wm-controls">
