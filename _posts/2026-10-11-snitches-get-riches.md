@@ -34,7 +34,7 @@ If you're even a little technically inclined, like yours truly, you've probably 
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="WatermarkZeroWidth"></div>
-<figcaption class="figure-caption"><strong>Invisible characters.</strong> The sentence looks normal, but nine zero width characters sit between its words. Press <code>reveal</code> to see each one by name and codepoint.</figcaption>
+<figcaption class="figure-caption"><strong>Invisible characters.</strong> Looks normal but nine zero width characters sit between its words. Press <code>reveal</code> to see each one.</figcaption>
 </figure>
 
 Sorry. That ain't it.
@@ -51,7 +51,7 @@ Hide the watermark using characters that should _already_ be there. Swap a Latin
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="WatermarkHomoglyph"></div>
-<figcaption class="figure-caption"><strong>Homoglyph substitution.</strong> Five of the letters in this sentence are Cyrillic lookalikes. Press <code>reveal</code> to highlight the impostors and the codepoints they're hiding.</figcaption>
+<figcaption class="figure-caption"><strong>Homoglyph substitution.</strong> Five of the letters in this sentence are Cyrillic look a likes. Press <code>reveal</code> to highlight the impostors.</figcaption>
 </figure>
 
 But... same problem. Retype it or run it through autocorrect, and those impostors get caught and goodbye watermark.
@@ -74,14 +74,14 @@ With those scores in hand, instead of letting the model pick as usual, we make t
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="SynthIDTournament"></div>
-<figcaption class="figure-caption"><strong>One tournament, one word.</strong> Step through the draw, score and bracket: in the opening draw "bird" (a 15% option) beats "cat" (50%) on its secret score, and that tilt is the watermark. Switch to <code>low entropy</code> for the "Barack" case, where every slot draws "Obama" and the score has nothing to decide.</figcaption>
+<figcaption class="figure-caption"><strong>One tournament for a slot.</strong> In the opening draw "bird" (a 15% option) beats "cat" (50%) with its secret score and that skew is the watermark. Switch to <code>low entropy</code> where every slot draws "Obama" and the score can't skew a watermark.</figcaption>
 </figure>
 
 Do that hundreds of times in a paragraph and the text steadily fills up with high scoring words:
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="SynthIDPassage"></div>
-<figcaption class="figure-caption"><strong>A watermarked passage, one word at a time.</strong> Press play and watch the running mean secret score end well above the 0.50 that unkeyed writing averages. Flip to <code>as read</code> and it's ordinary prose.</figcaption>
+<figcaption class="figure-caption"><strong>A watermarked passage, one word at a time.</strong> Watch the running mean secret score end well above the 0.50 that unmarked writing averages. Flip to <code>as read</code> to hide score annotations.</figcaption>
 </figure>
 
 You'd think this probably wrecks the writing, right? Well, in theory, it shouldn't.
@@ -100,14 +100,14 @@ In normal writing, the words that got picked carry a random mix of high and low 
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="SynthIDDetection"></div>
-<figcaption class="figure-caption"><strong>Detection with only the key and the text.</strong> Press play to re derive each word's secret score from the key, the word before it and the word itself; the watermarked passage averages far above 0.5. Switch to <code>human text</code> (the same sentences in a person's words, same key) and press play again: the average sits near 0.5.</figcaption>
+<figcaption class="figure-caption"><strong>Detection with only the key and the text.</strong> Re derive each word's secret score from the key, the word before it and the word itself. The watermarked passage averages far above 0.5. Switch to <code>human text</code> (the same sentences in a person's words, same key) and the average sits near 0.5.</figcaption>
 </figure>
 
 Just how much winning? Run a thoroughly watermarked passage of a thousand+ words and the odds it happened by chance are smaller than one in a trillion...
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="SynthIDQuality"></div>
-<figcaption class="figure-caption"><strong>Quality kept, watermark found.</strong> Both panels sample the same toy four word distribution, run for 100 to 10,000 positions. The emitted shares only approximate the true probabilities and get closer as the run grows (at 100, cat is 56% and 41% against a true 50%; by 10,000 both panels are within a point), but only the tournament's mean secret score pulls away from 0.5, and its odds of happening by chance fall at every step.</figcaption>
+<figcaption class="figure-caption"><strong>Quality while watermarked.</strong> Sample the same toy four word distribution with and without watermarking, run for 100 to 10,000 positions. Gets closer to the true probabilities as the run grows (at 100, cat is 56% and 41% against a true 50%; by 10,000 both panels are within a point), but only the tournament's mean secret score pulls away from 0.5.</figcaption>
 </figure>
 
 Impossible? No, but you're more likely to sink a hole in one and then immediately get struck by lightning.
@@ -136,25 +136,25 @@ Anyway, you use the secret key to split the model's entire vocabulary in half, t
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="WatermarkGreenList"></div>
-<figcaption class="figure-caption"><strong>Green list watermarking.</strong> Step through each word: a hash of the previous word seeds a green/red split, illustrated by 144 tiles standing in for the vocabulary (the candidates' colors are scripted), and a 0.10 boost tips close calls toward green options. Three of the four words land green; "sharply" stays red because it led the best green option, "early", by 0.14, more than the boost.</figcaption>
+<figcaption class="figure-caption"><strong>Green list watermarking.</strong> A hash of the previous word seeds a green/red split, illustrated by tiles standing in for the vocabulary (the candidates' colors are scripted), and a 0.10 boost tips close calls toward green options. Three of the four words land green; "sharply" stays red because it led the best green option, "early", by 0.14, more than the boost.</figcaption>
 </figure>
 
 Now, it's a lovely way to _get_ the idea (it's what I read about first), but it's rougher on quality: you're boosting half the dictionary instead of the already probable choices the model liked. And notably, [it's _not_ what Claude](https://www.anthropic.com/news/claude-text-watermark) or Gemini ship.
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="GreenVsTournament"></div>
-<figcaption class="figure-caption"><strong>Colors vs numbers.</strong> Same seed, same four candidates: the green boost keeps the 50% favorite, while the tournament crowns the 5% long shot on its secret score. Press <code>reseed</code> to try other splits and scores.</figcaption>
+<figcaption class="figure-caption"><strong>Colors vs numbers.</strong> Same seed and candidates: the green boost keeps the 50% favorite, while the tournament crowns the 5% long shot on its secret score.</figcaption>
 </figure>
 
 ## To the moon
 
 Yet another aside, because you, similarly pretty clever reader, may have had the same thought as me: doesn't this sorta sound like a [blockchain](https://en.wikipedia.org/wiki/Blockchain)? Each word's check depends on the previous word... isn't that the whole schtick?
 
-Almost, but, well, actually, no. In a blockchain, every block's hash incorporates the _entire_ history before it. Edit one early block and the change cascades through everything after it (which is what makes tampering impossible to hide):
+Almost, but, well, actually, no. In a blockchain, every block's hash incorporates the _entire_ history before it. Editing an early block will cause the change to cascade through everything after it (which is what makes tampering impossible to hide).
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="Blockchain"></div>
-<figcaption class="figure-caption"><strong>A toy blockchain.</strong> Add blocks with the arrows: after the genesis block (whose <code>prev</code> is <code>00000000</code>), each block's <code>prev</code> is the hash of the block before it, and its own <code>hash</code> covers its contents plus that <code>prev</code>, so every block depends on the whole history behind it.</figcaption>
+<figcaption class="figure-caption"><strong>A toy blockchain.</strong> After the genesis block (whose <code>prev</code> is <code>00000000</code>), each block's <code>prev</code> is the hash of the block before it, and its own <code>hash</code> covers its contents plus that <code>prev</code>. Every block depends on the whole history behind it.</figcaption>
 </figure>
 
 The watermark is different. Each spot is seeded by _just_ the word (or few words) right before it, not the whole history. Change a word and you only mess up the handful of spots that depend on it (i.e. the word(s) and the word after it), and that's it. This is why changing a word here and there won't strip the watermark.
@@ -225,7 +225,7 @@ Then they run the detector across millions of human documents, take the ones it 
 
 <figure class="figure d-block mb-4">
 <div data-svelte-component="PangramMirrorMining"></div>
-<figcaption class="figure-caption"><strong>How a Pangram style detector is trained.</strong> <code>mirror pairs</code> shows human passages beside model twins on the same topic; <code>hard-negative mining</code> steps through rounds of retraining on human documents it wrongly flagged. The rates are illustrative, not Pangram's numbers.</figcaption>
+<figcaption class="figure-caption"><strong>How a Pangram style detector is trained.</strong> <code>mirror pairs</code> shows human passages beside model twins on the same topic; <code>hard negative mining</code> retrains on human documents it wrongly flagged. The rates are illustrative only, not Pangram's numbers.</figcaption>
 </figure>
 
 And it works pretty dang well. Pangram's [latest technical report](https://arxiv.org/abs/2607.27183) claims a false positive rate of 0.0041%. Mind you, that's self reported, but an [independent audit](https://www.nber.org/papers/w34223) of the previous version found Pangram had near zero error rates and was the only detector tested that could hold a strict false positive cap without giving up accuracy.

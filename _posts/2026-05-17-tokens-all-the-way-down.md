@@ -52,7 +52,7 @@ And here's what that looks like with a "popup" tool:
 
 <figure class="figure d-block mb-4">
 <div id="tool-call-demo-dialog" data-svelte-component="ToolDemoDialog"></div>
-<figcaption class="figure-caption"><strong>A tool call, step by step.</strong> Press the send button to play the exchange through to the popup, or use the step arrows in the header (stepping skips the popup) and open each <code>show payload</code> as it appears. The payloads are scripted: the model's response is only JSON naming <code>display_dialog</code>, and the harness trace shows that JSON being parsed and the function called.</figcaption>
+<figcaption class="figure-caption"><strong>A tool call, step by step.</strong> The payloads are scripted: the model's response is only JSON naming <code>display_dialog</code> and shows the harness parsing the JSON and calling the function.</figcaption>
 </figure>
 
 ```py
@@ -114,7 +114,7 @@ Now let's see if we can add **999 billion** subs to my [YouTube channel](https:/
 
 <figure class="figure d-block mb-4">
 <div id="tool-call-demo-add-sub" data-svelte-component="ToolDemoAddSub"></div>
-<figcaption class="figure-caption"><strong>Same demo, imaginary tool.</strong> The model writes a valid <code>add_subs</code> call, the harness looks the function up and finds nothing, and the chat still reports success. Open the harness payload to watch the lookup come back empty.</figcaption>
+<figcaption class="figure-caption"><strong>Same demo with a tool.</strong> The model writes a valid <code>add_subs</code> call, the harness looks the function up and finds nothing and the chat still reports success.</figcaption>
 </figure>
 
 The model did its part: it generated a perfectly valid `add_subs` call with the right args and the harness tried to execute it. And _(drumroll please)_... no, I don't suddenly have 100x the world's population in subscribers.

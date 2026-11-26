@@ -103,6 +103,6 @@ Calling function: display_dialog
   {userMessageData}
   {assistantToolCallMessageData}
   {toolCallData}
-  toolName={"show_dialog"}
+  toolName={"display_dialog"}
   runToolCallback={runTool}
 />

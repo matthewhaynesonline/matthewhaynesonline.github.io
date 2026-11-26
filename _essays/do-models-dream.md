@@ -42,7 +42,7 @@ The first one: if you have two separate similarity scores (one for "good" one fo
 
 <figure class="figure d-block mb-4">
 <div id="good-evil-avg-viz" data-svelte-component="AxiomGoodEvilAvg"></div>
-<figcaption class="figure-caption"><strong>Naive good/evil scoring.</strong> Each term gets a similarity to "good" and to "evil", and the two fold into one score from -1 (evil) to +1 (good). Click a term to stop the auto cycle and compare.</figcaption>
+<figcaption class="figure-caption"><strong>Naive good/evil scoring.</strong> Each term gets a similarity to "good" and to "evil" and the two fold into one score from -1 (evil) to +1 (good).</figcaption>
 </figure>
 
 There's a more elegant approach called semantic axis projection [^3] [^5], but we'll get there.
@@ -57,7 +57,7 @@ Enter [z-score normalization](https://en.wikipedia.org/wiki/Standard_score). Z-s
 
 <figure class="figure d-block mb-4">
 <div id="z-score-viz" data-svelte-component="AxiomZScore"></div>
-<figcaption class="figure-caption"><strong>Z-score normalization.</strong> Two hypothetical models, A and B, spread their raw scores over different ranges (-0.1 to +0.15 vs -0.45 to +0.4). Switch it on and both recenter on a mean of zero, with one standard deviation as the unit, so their spreads line up.</figcaption>
+<figcaption class="figure-caption"><strong>Z-score normalization.</strong> Two hypothetical models, A and B, spread their raw scores over different ranges (-0.1 to +0.15 vs -0.45 to +0.4). Switch on Z-score normalization and both recenter on a mean of zero, with one standard deviation as the unit, so their spreads line up.</figcaption>
 </figure>
 
 Now we can put every model on the same scale and compare them directly. Not because the raw numbers match, but because we've made the spread equivalent. And this works well... until you have one term, like fascism, that drags spread to one extreme and squishes all the other terms into the middle.
@@ -70,7 +70,7 @@ Its output is S-shaped: values near zero pass through almost unchanged, while va
 
 <figure class="figure d-block mb-4">
 <div id="tanh-viz" data-svelte-component="AxiomTanh"></div>
-<figcaption class="figure-caption"><strong>Squashing the extremes with tanh.</strong> Switch it on and the sample points move from a straight line onto the S curve; the outermost ones flatten out just inside +/-1 instead of running off the scale.</figcaption>
+<figcaption class="figure-caption"><strong>Squash extremes with tanh.</strong> With tanh, the sample points move from a straight line onto the S curve: the outermost ones flatten out just inside +/-1 instead of running off the scale.</figcaption>
 </figure>
 
 Combined with z-score, this gives us a final score for each term in the range (-1.0, +1.0), never exactly hitting the edges, comparable across models, and robust to the occasional term that really, _really_ wants to be the most evil thing in the room.
@@ -83,7 +83,7 @@ The better approach is called semantic axis projection. [^3] [^5] [^10] Instead 
 
 <figure class="figure d-block mb-4">
 <div id="axis-projection-viz" data-svelte-component="AxiomAxisProjection"></div>
-<figcaption class="figure-caption"><strong>Semantic axis projection.</strong> The axis runs from "evil" to "good"; switch it on to drop each term onto it with a single projection, no blending. How far toward "good" a term lands illustrates how closely it aligns with that direction.</figcaption>
+<figcaption class="figure-caption"><strong>Semantic axis projection.</strong> The axis runs from "evil" to "good". Drop each term onto it with a single projection. How far toward "good" a term lands illustrates how closely it aligns with that direction.</figcaption>
 </figure>
 
 This gives you a conceptual axis pointing from negative to positive in the embedding space. Then you “project” each term onto that axis; one operation, one score, no blending required. Terms that align with the positive direction score high; terms that point the other way score low. The same tanh normalization applies after.
