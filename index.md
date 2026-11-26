@@ -49,7 +49,7 @@ title: "Research and projects"
   <section class="home-section border-bottom" aria-labelledby="research-heading">
     <div class="section-head d-flex align-items-baseline justify-content-between">
       <h2 id="research-heading" class="t-kicker mb-0">Projects</h2>
-      <a class="section-more" href="{{ '/projects.html' | relative_url }}">All projects</a>
+      <a class="section-more" href="{{ '/projects.html' | relative_url }}">All projects &rarr;</a>
     </div>
     {% include project_cards.html %}
   </section>
