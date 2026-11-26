@@ -7,10 +7,8 @@ title: "Research and projects"
   <!-- Hero -->
   <section class="hero" aria-label="Introduction">
     {% comment %} Inline block so the subtitle's right edge lines up with the name's. {% endcomment %}
-    <div class="d-inline-block">
       <h1 class="hero-name display-hero fw-semibold lh-1 mb-0">Matthew<br>Haynes</h1>
       <div class="hero-tagline font-serif text-end text-body-secondary">Code &amp; Content</div>
-    </div>
   </section>
 
   <!-- Featured essay -->
