@@ -4,7 +4,7 @@ title: "Axiom: measuring judgments in embedding models"
 year: 2026
 order: 2
 abstract: "Axiom compares how embedding models position ideologically loaded terms relative to judgment words. The project explores semantic axes, normalization and disagreements between models, with a paper, code and an interactive essay."
-image: "/assets/images/do-models-dream/fascist-party-hq.jpg"
+image: "/assets/images/do-models-dream/axiom.png"
 paper_url: "https://raw.githubusercontent.com/matthewhaynesonline/Axiom/refs/heads/main/paper/paper.pdf"
 gh_url: "https://github.com/matthewhaynesonline/Axiom"
 yt_id: "xDg8kd9nopQ"

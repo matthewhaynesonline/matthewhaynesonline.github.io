@@ -1,7 +1,7 @@
 ---
 layout: default
 title: "Essays"
-dek: "Longer form. Thought provoking... maybe?"
+# dek: ""
 ---
 
 <ul class="index-list mt-4">

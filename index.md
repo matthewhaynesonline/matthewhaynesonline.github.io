@@ -13,14 +13,6 @@ title: "Research and projects"
     </div>
   </section>
 
-  <section class="home-section border-bottom" aria-labelledby="research-heading">
-    <div class="section-head d-flex align-items-baseline justify-content-between">
-      <h2 id="research-heading" class="t-kicker mb-0">Research projects</h2>
-      <a class="section-more" href="{{ '/projects.html' | relative_url }}">All projects</a>
-    </div>
-    {% include project_cards.html %}
-  </section>
-
   <!-- Featured essay -->
   <section class="home-section border-bottom">
     <div class="section-head d-flex align-items-baseline justify-content-between">
@@ -54,6 +46,14 @@ title: "Research and projects"
       {% endif %}
     </div>
     {% endfor %}
+  </section>
+
+  <section class="home-section border-bottom" aria-labelledby="research-heading">
+    <div class="section-head d-flex align-items-baseline justify-content-between">
+      <h2 id="research-heading" class="t-kicker mb-0">Projects</h2>
+      <a class="section-more" href="{{ '/projects.html' | relative_url }}">All projects</a>
+    </div>
+    {% include project_cards.html %}
   </section>
 
   <!-- Latest posts -->
