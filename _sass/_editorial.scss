@@ -815,9 +815,9 @@ $hero-scrim: #0e0e12;
       inset: 0;
       background: linear-gradient(
         to bottom,
-        rgba($hero-scrim, 0.55) 0%,
-        rgba($hero-scrim, 0.45) 35%,
-        rgba($hero-scrim, 0.72) 100%
+        rgba($hero-scrim, 0.62) 0%,
+        rgba($hero-scrim, 0.55) 35%,
+        rgba($hero-scrim, 0.8) 100%
       );
     }
   }
@@ -905,8 +905,8 @@ $hero-scrim: #0e0e12;
     inset: 0;
     background: linear-gradient(
       to bottom,
-      rgba($hero-scrim, 0.35),
-      rgba($hero-scrim, 0.75)
+      rgba($hero-scrim, 0.45),
+      rgba($hero-scrim, 0.82)
     );
   }
 

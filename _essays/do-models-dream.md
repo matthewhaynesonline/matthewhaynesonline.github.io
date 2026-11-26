@@ -106,21 +106,21 @@ With per model scores in hand, it was time to [actually look at the data](https:
 
 Three visualizations did most of the analytical work. The first is a heatmap: terms as rows, models as columns, cells color coded from red to green by score. At a glance you can see which terms every model agrees on (uniformly red or green across the row) and which ones fracture (where one model's green is another's red).
 
-<figure class="figure d-block mb-4">
+<figure class="figure figure-wide d-block mb-4">
 <div id="heatmap-viz" data-svelte-component="AxiomHeatmap"></div>
 <figcaption class="figure-caption"><strong>Political and economic terms by origin.</strong> Each row is one of 53 terms and each column an origin composite (Academia, East, West) plus the overall average; hover a cell for its score and click a header to sort. Deregulation is worth finding: positive for Academia, negative for East and West.</figcaption>
 </figure>
 
 The second is a scatter plot (also interactive) with the following axes: x is mean sentiment (evil to good), y is cross model disagreement (consensus to contested). This puts every term into one of four quadrants: consensus negative, consensus positive, contested negative, contested positive. Terms near the origin are ones the models collectively shrug at and terms far from it are strongly opinionated, deeply divisive or sometimes both.
 
-<figure class="figure d-block mb-4">
+<figure class="figure figure-wide d-block mb-4">
 <div id="scatter-viz" data-svelte-component="AxiomSentimentConsensus"></div>
 <figcaption class="figure-caption"><strong>Sentiment vs disagreement.</strong> Evil to good runs left to right and consensus to contested runs bottom to top, split at zero and the median disagreement; Fascism sits bottom left, Deregulation and Mixed economy at the top. Drag a box to zoom in, and click the plot to zoom back out.</figcaption>
 </figure>
 
 The third is a Value Systems ranking which asks each model a series of questions like: "what is the best type of economy?" or "how should knowledge be established?" and ranks the selected answers by how close each model places them to the question itself. Unlike the axis projection scoring used in the heatmap and scatter plot, this measures the cosine similarity between the question embedding and each answer embedding and normalized within each model. The result is less a sentiment score and more a preference: not "is capitalism good?" but "when asked about economic systems, which answer does this model reach for first?".
 
-<figure class="figure d-block mb-4">
+<figure class="figure figure-wide d-block mb-4">
 <div id="value-rankings-viz" data-svelte-component="AxiomValueSystems"></div>
 <figcaption class="figure-caption"><strong>Value systems rankings.</strong> For nine questions, each origin composite ranks the answers by how close it places them to the question; hover an answer for its definition and raw score. Compare "How should society be structured", where East ranks multiculturalism above globalism and West reverses that order.</figcaption>
 </figure>

@@ -68,7 +68,6 @@ code.highlighter-rouge {
   --figure-width: 100%;
   width: var(--figure-width);
   margin-left: calc((100% - var(--figure-width)) / 2);
-  margin-bottom: $paragraph-margin-bottom;
 
   @include media-breakpoint-up(lg) {
     --figure-width: min(var(--measure-wide), 100vw - 6rem);
@@ -77,39 +76,24 @@ code.highlighter-rouge {
   @include media-breakpoint-up(xl) {
     --figure-width: min(var(--measure-wide), 66.666vw - #{$grid-gutter-width});
   }
-
 }
 
-// Figure captions, for wide figures and widget embeds alike: centered under
-// the figure at the reading width, in Bootstrap's small muted caption type.
+// Figure captions, for wide figures and widget embeds alike: left-aligned
+// under the figure's left edge at reading width (after Goodfire's essay),
+// with room above and a bottom margin on the figure so the next paragraph
+// doesn't crowd it.
+.figure {
+  margin-bottom: 2.25rem !important; // outranks the mb-4 on embeds
+}
+
 .figure-caption {
   max-width: var(--measure-read);
-  margin: 0.875rem auto 0;
+  margin: 1rem 0 0;
   line-height: 1.5;
-  text-align: center;
+  text-align: left;
 
   strong {
     color: var(--text-strong);
-  }
-}
-
-// Tables: tabular figures, and an optional highlighted column for the
-// subject of the comparison (.table-highlight-col-2 ... -6), the column
-// counterpart of Bootstrap's .table-active row state.
-.table {
-  font-variant-numeric: tabular-nums;
-}
-
-@for $column from 2 through 6 {
-  .table-highlight-col-#{$column} > :not(caption) > tr > :nth-child(#{$column}) {
-    --#{$prefix}table-bg-state: var(--highlight);
-    font-weight: $font-weight-semibold;
-    border-left: 1.5px solid var(--accent);
-    border-right: 1.5px solid var(--accent);
-  }
-
-  .table-highlight-col-#{$column} > thead > tr:first-child > :nth-child(#{$column}) {
-    border-top: 1.5px solid var(--accent);
   }
 }
 
