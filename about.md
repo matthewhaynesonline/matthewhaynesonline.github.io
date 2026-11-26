@@ -7,7 +7,7 @@ I write and build under the name Matthew Haynes. Started as a coder but now more
 
 #### Contact
 
-For a project question or a problems, open an issue on the [project repos](https://github.com/matthewhaynesonline). For a video discussion, leave a comment on [YouTube](https://www.youtube.com/@matthewhaynesonline).
+For project questions or problems, open an issue on the [project repos](https://github.com/matthewhaynesonline). For a video discussion, leave a comment on [YouTube](https://www.youtube.com/@matthewhaynesonline).
 
 ```
  /$$$$$$$$ /$$   /$$  /$$$$$$  /$$   /$$ /$$   /$$  /$$$$$$

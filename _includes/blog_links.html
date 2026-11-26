@@ -1,20 +1,26 @@
-{% comment %}
-  A project's artifacts: the demo as the one prominent card (it downloads a
-  model, so its note stays visible), then the other links as one ruled strip.
-{% endcomment %}
-{% if page.demo_url %}
+{% comment %} A project's artifacts: the demo as the one prominent card (it
+downloads a model, so its note stays visible), then the other links as one ruled
+strip. {% endcomment %} {% if page.demo_url %}
 <a class="callout-card d-block mb-4" href="{{ page.demo_url | escape }}">
   <div class="callout-kicker callout-kicker--accent">&#9654; Demo</div>
-  <div class="callout-title">Open the browser demo</div>
-  {% if page.demo_note %}<p class="small text-body-secondary mb-0 mt-2">{{ page.demo_note | escape }}</p>{% endif %}
+  <!-- <div class="callout-title">Open the browser demo</div> -->
+  {% if page.demo_note %}
+  <p class="small text-body-secondary mb-0 mt-2">
+    {{ page.demo_note | escape }}
+  </p>
+  {% endif %}
 </a>
-{% endif %}
-
-{% if page.paper_url or page.gh_url or page.weights_url or page.yt_id %}
+{% endif %} {% if page.paper_url or page.gh_url or page.weights_url or
+page.yt_id %}
 <ul class="project-links">
-  {% if page.paper_url %}<li><a href="{{ page.paper_url | escape }}">Paper&nbsp;&#8599;</a></li>{% endif %}
-  {% if page.gh_url %}<li><a href="{{ page.gh_url | escape }}">Code&nbsp;&#8599;</a></li>{% endif %}
-  {% if page.weights_url %}<li><a href="{{ page.weights_url | escape }}">Weights&nbsp;&#8599;</a></li>{% endif %}
-  {% if page.yt_id %}<li><a href="https://youtu.be/{{ page.yt_id }}">Video&nbsp;&#8599;</a></li>{% endif %}
+  {% if page.paper_url %}
+  <li><a href="{{ page.paper_url | escape }}">Paper&nbsp;&#8599;</a></li>
+  {% endif %} {% if page.gh_url %}
+  <li><a href="{{ page.gh_url | escape }}">Code&nbsp;&#8599;</a></li>
+  {% endif %} {% if page.weights_url %}
+  <li><a href="{{ page.weights_url | escape }}">Weights&nbsp;&#8599;</a></li>
+  {% endif %} {% if page.yt_id %}
+  <li><a href="https://youtu.be/{{ page.yt_id }}">Video&nbsp;&#8599;</a></li>
+  {% endif %}
 </ul>
 {% endif %}

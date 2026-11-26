@@ -6,7 +6,7 @@ title: "Research and projects"
 <div class="page-frame">
   <!-- Hero -->
   <section class="hero" aria-label="Introduction">
-      <h1 class="hero-name display-hero fw-semibold lh-1 mb-0">Matthew<br>Haynes</h1>
+      <h1 class="hero-name display-hero fw-medium lh-1 mb-0">Matthew<br>Haynes</h1>
       <div class="hero-tagline font-serif text-end text-body-secondary">Code &amp; Content</div>
   </section>
 
@@ -43,6 +43,7 @@ title: "Research and projects"
       {% endif %}
     </div>
     {% endfor %}
+
   </section>
 
   <section class="home-section border-bottom" aria-labelledby="research-heading">
@@ -68,5 +69,6 @@ title: "Research and projects"
       </li>
       {% endfor %}
     </ul>
+
   </section>
 </div>

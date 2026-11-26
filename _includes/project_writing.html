@@ -6,7 +6,7 @@
 {% assign related_essays = site.essays | where: "project", include.slug %}
 {% assign related = related_posts | concat: related_essays | sort: "date" | reverse %}
 {% if related.size > 0 %}
-<h2 id="writing">Writing</h2>
+<h2 id="writing">Related Writing</h2>
 <ul>
   {% for doc in related %}
   <li><a href="{{ doc.url | relative_url }}">{{ doc.title | strip_html | escape }}</a> <span class="t-meta">{{ doc.date | date: "%b %Y" }}</span></li>

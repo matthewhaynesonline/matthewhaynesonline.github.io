@@ -39,12 +39,7 @@ $link-hover-color-dark: #f0707c;
 // --- Type ---
 $font-family-serif: "Newsreader", Georgia, "Times New Roman", serif;
 $font-family-monospace:
-  "JetBrains Mono",
-  ui-monospace,
-  "SF Mono",
-  SFMono-Regular,
-  Menlo,
-  Consolas,
+  "JetBrains Mono", ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas,
   monospace;
 
 $font-family-sans-serif:
@@ -60,8 +55,8 @@ $font-family-sans-serif:
 // Body copy stays sans for readability; Newsreader is reserved for
 // display type, deks, and pull quotes (see _editorial.scss).
 $font-family-base: $font-family-sans-serif;
-$font-family-word-mark: "Dynalight", "Snell Roundhand", "Brush Script MT",
-  cursive;
+$font-family-word-mark:
+  "Dynalight", "Snell Roundhand", "Brush Script MT", cursive;
 
 $font-size-base: 1.125rem; // 18px — article reading size
 
@@ -91,7 +86,7 @@ $display-font-sizes: (
   4: 3.5rem,
   5: 3rem,
   6: 2.5rem,
-  "hero": 9.5rem,
+  "hero": 9rem,
 );
 $display-font-family: $font-family-serif;
 
