@@ -8,6 +8,7 @@ abstract: "Axiom compares how embedding models position ideologically loaded ter
 image: "/assets/images/do-models-dream/axiom.png"
 paper_url: "https://github.com/matthewhaynesonline/Axiom/blob/main/paper/paper.pdf"
 gh_url: "https://github.com/matthewhaynesonline/Axiom"
+demo_url: "https://huggingface.co/spaces/matthewhaynesonline/axiom-explorer"
 yt_id: "xDg8kd9nopQ"
 ---
 
