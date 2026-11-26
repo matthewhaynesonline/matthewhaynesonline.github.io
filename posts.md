@@ -1,7 +1,6 @@
 ---
 layout: default
 title: "Posts"
-dek: "Short and sweet. Most come with a video and runnable code."
 ---
 
 <ul class="index-list mt-4">

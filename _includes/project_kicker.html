@@ -1,0 +1,8 @@
+{% comment %}
+  Category and year for a project, e.g. "Research / 2026". Either part may be
+  missing; nothing renders when both are. Param: project (a _projects doc).
+{% endcomment %}
+{% assign kicker_parts = "" | split: "" %}
+{% if include.project.category %}{% assign kicker_parts = kicker_parts | push: include.project.category %}{% endif %}
+{% if include.project.year %}{% assign kicker_parts = kicker_parts | push: include.project.year %}{% endif %}
+{% if kicker_parts.size > 0 %}<div class="t-kicker {{ include.class }}">{{ kicker_parts | join: " / " | escape }}</div>{% endif %}

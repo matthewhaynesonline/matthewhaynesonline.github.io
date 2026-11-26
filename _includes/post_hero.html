@@ -1,0 +1,19 @@
+{% comment %}
+  A post's banner as a short hero: the image under a dark scrim with the
+  title in light type, the post-sized sibling of the essay hero. The inner
+  grid mirrors reading_layout.html so the title lines up with the column.
+  Param: title (HTML for the title block). Uses page.banner_img and the
+  optional page.banner_position (a CSS object-position such as `right`) for
+  banners whose subject is off center, which a narrow screen would crop out.
+{% endcomment %}
+<section class="post-hero" aria-label="Post title">
+  <img class="post-hero-img" src="{{ page.banner_img | relative_url }}" alt=""{% if page.banner_position %} style="object-position: {{ page.banner_position | escape }}"{% endif %} />
+  <div class="post-hero-content container-fluid">
+    <div class="row">
+      <div class="d-none d-xl-block col-xl-2"></div>
+      <div class="col-12 col-xl-8">
+        <div class="post-hero-inner mx-auto">{{ include.title }}</div>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: "en-US" }}" data-bs-theme="auto">
+  {% include html_head.html %}
+  <body>
+    {% include header.html %}
+
+    {% capture project_header %}
+    <div class="article-header mb-5">
+      {% include project_kicker.html project=page class="mb-3" %}
+      <h1 class="article-title mb-0">{{ page.title | escape }}</h1>
+      {% if page.image %}
+      <img class="project-hero img-fluid rounded-3 border w-100 mt-4" src="{{ page.image | relative_url }}" alt="" />
+      {% endif %}
+    </div>
+    {% endcapture %}
+
+    {% comment %} The abstract opens the body so it takes the post lede style. {% endcomment %}
+    {% capture project_body %}
+    {% if page.abstract %}<p>{{ page.abstract | escape }}</p>{% endif %}
+    {% include blog_links.html %}
+    {{ content }}
+    {% include project_writing.html slug=page.slug %}
+    {% endcapture %}
+
+    <main>
+      {% include reading_layout.html back_url="/projects.html" back_label="&larr; Projects" header=project_header body=project_body body_class="article-body" %}
+    </main>
+
+    {% include footer.html %}
+  </body>
+</html>

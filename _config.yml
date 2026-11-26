@@ -1,4 +1,4 @@
-url: "" # the base hostname & protocol for your site, e.g. http://example.com
+url: "https://blog.studiohaynes.com"
 baseurl: "" # the subpath of your site, e.g. /blog
 title: "Matthew Haynes's Blog" # the name of your site, e.g. ACME Corp.
 author:
@@ -7,6 +7,9 @@ timezone: America/New_York
 kramdown:
   auto_ids: true
 collections:
+  projects:
+    output: true
+    permalink: /projects/:path.html
   essays:
     output: true
 exclude:
@@ -19,4 +22,11 @@ exclude:
 plugins:
   - jekyll-feed
   - jekyll-seo-tag
+  - jekyll-sitemap
   # - github-pages
+
+defaults:
+  - scope:
+      path: ""
+    values:
+      image: "/assets/images/crap/crap-banner.png"

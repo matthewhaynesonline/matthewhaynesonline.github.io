@@ -3,6 +3,7 @@ layout: blog
 title: "Tokens All the Way Down"
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/tool-lie/tool-lie-banner.png"
+image: "/assets/images/tool-lie/tool-lie-banner.png"
 yt_id: "S5AirutgJi8"
 gh_url: "https://github.com/matthewhaynesonline/tool-lie"
 ---
@@ -49,7 +50,10 @@ def execute_tool(output: str | dict) -> None:
 
 And here's what that looks like with a "popup" tool:
 
-<div class="mb-4" id="tool-call-demo-dialog" data-svelte-component="ToolDemoDialog"></div>
+<figure class="figure d-block mb-4">
+<div id="tool-call-demo-dialog" data-svelte-component="ToolDemoDialog"></div>
+<figcaption class="figure-caption"><strong>A tool call, step by step.</strong> The payloads are scripted: the model's response is only JSON naming <code>display_dialog</code>; the harness trace shows the JSON being parsed and the function called.</figcaption>
+</figure>
 
 ```py
 import os
@@ -92,6 +96,8 @@ text = processor.apply_chat_template(messages, tools=tools)
 
 `apply_chat_template` with a `tools=` argument looks like a legit API but all it's doing is building a string: a system prompt that describes the available tools in plain text and instructs the model how to respond. You _could_ even write it by hand:
 
+{% comment %} raw: Liquid would otherwise read the f-string's doubled braces as a template tag. {% endcomment %}
+{% raw %}
 ```python
 system_prompt = f"""You are an expert in composing functions.
 If you decide to invoke any of the function(s), you MUST put it in the JSON format of
@@ -101,6 +107,7 @@ Here is a list of functions in JSON format that you can invoke.
 {functions_definitions_string}
 """
 ```
+{% endraw %}
 
 That's it. The "tool schema" is just a JSON string in a system prompt. The model reads it like any other instruction and its response is just a string back: a function name and some arguments. Glorified string parsing, baby.
 
@@ -108,7 +115,10 @@ That's it. The "tool schema" is just a JSON string in a system prompt. The model
 
 Now let's see if we can add **999 billion** subs to my [YouTube channel](https://www.youtube.com/@matthewhaynesonline). The model knows about the tool (it's in the schema), so this should work, right?
 
-<div class="mb-4" id="tool-call-demo-add-sub" data-svelte-component="ToolDemoAddSub"></div>
+<figure class="figure d-block mb-4">
+<div id="tool-call-demo-add-sub" data-svelte-component="ToolDemoAddSub"></div>
+<figcaption class="figure-caption"><strong>Same demo with a tool.</strong> The model writes a valid <code>add_subs</code> call, the harness looks the function up and finds nothing and the chat still reports success.</figcaption>
+</figure>
 
 The model did its part: it generated a perfectly valid `add_subs` call with the right args and the harness tried to execute it. And _(drumroll please)_... no, I don't suddenly have 100x the world's population in subscribers.
 

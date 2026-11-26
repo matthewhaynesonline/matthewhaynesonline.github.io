@@ -5,50 +5,47 @@
 // =============================================================================
 
 :root {
-  // --- Base: paper & ink ---
-  --paper: #f4f1ea;
-  --paper-raised: #efe9dd;
-  --ink: #1c1b19;
-  --ink-soft: #2a2825;
+  // --- Base: paper & slate ink (direction A) ---
+  --paper: #f6f5f1;
+  --paper-raised: #eae7df;
+  --ink: #22272b;
 
-  // --- Warm neutrals (light) ---
-  --warm-700: #46433d;
-  --warm-600: #57544c;
-  --warm-500: #76716a;
-  --warm-400: #9b958c;
-  --line: #ddd6c8;
-  --line-strong: #cfc8ba;
-  --line-faint: #c9c2b4;
+  // --- Neutrals (light); muted and faint clear 4.5:1 on paper and raised paper ---
+  --neutral-700: #43484c;
+  --neutral-600: #5f6468;
+  --neutral-500: #63686c;
+  --line: #dddad2;
+  --line-strong: #cbc7bd;
 
   // --- Accent ---
-  --cinnabar: #c4362b;
-  --cinnabar-bright: #df5247;
+  --red: #c42b3a;
+  --red-bright: #f0707c;
 
-  // --- Dark surfaces & ink ---
-  --dark-bg: #181612;
-  --dark-raised: #221f19;
-  --dark-line: #322e27;
-  --dark-line-2: #3c3830;
-  --dark-ink: #ece6d8;
-  --dark-ink-bright: #f3eee2;
-  --dark-dek: #b8b1a1;
-  --dark-muted: #968f80;
-  --dark-faint: #4a463d;
+  // --- Dark: slate surfaces & ink ---
+  --slate-bg: #22272b;
+  --slate-raised: #2c3238;
+  --slate-line: #3a4147;
+  --slate-line-strong: #4a535b;
+  --slate-ink: #f3f1ea;
+  --slate-dek: #cdd0d2;
+  --slate-muted: #a7acb0;
+  --slate-faint: #959a9f;
 
   // --- Semantic aliases (light default) ---
   --surface: var(--paper);
   --surface-raised: var(--paper-raised);
   --text-strong: var(--ink);
-  --text-body: var(--ink-soft);
-  --text-dek: var(--warm-700);
-  --text-ui: var(--warm-600);
-  --text-muted: var(--warm-500);
-  --text-faint: var(--warm-400);
+  --text-body: var(--ink);
+  --text-dek: var(--neutral-700);
+  --text-ui: var(--neutral-600);
+  --text-muted: var(--neutral-600);
+  --text-faint: var(--neutral-500);
   --border-hairline: var(--line);
   --border-control: var(--line-strong);
-  --sep-faint: var(--line-faint);
-  --accent: var(--cinnabar);
+  --sep-faint: var(--line-strong);
+  --accent: var(--red);
   --accent-ink: #ffffff;
+  --highlight: color-mix(in srgb, var(--accent) 7%, transparent);
 
   // --- Type ---
   --font-display: "Newsreader", Georgia, "Times New Roman", serif;
@@ -58,7 +55,8 @@
 
   // --- Reading measures ---
   --measure-prose: 660px; // essay column
-  --measure-read: 760px; // article column
+  --measure-read: 680px; // article column
+  --measure-wide: 1040px; // figures that break out of the column
   --measure-page: 1180px; // max content width
 
   // --- Shadows (warm, low, far) ---
@@ -68,51 +66,45 @@
 }
 
 [data-bs-theme="dark"] {
-  --surface: var(--dark-bg);
-  --surface-raised: var(--dark-raised);
-  --text-strong: var(--dark-ink-bright);
-  --text-body: var(--dark-ink);
-  --text-dek: var(--dark-dek);
-  --text-ui: var(--dark-muted);
-  --text-muted: var(--dark-muted);
-  --text-faint: var(--dark-faint);
-  --border-hairline: var(--dark-line);
-  --border-control: var(--dark-line-2);
-  --sep-faint: var(--dark-faint);
-  --accent: var(--cinnabar-bright);
-  --accent-ink: var(--dark-bg);
+  --surface: var(--slate-bg);
+  --surface-raised: var(--slate-raised);
+  --text-strong: var(--slate-ink);
+  --text-body: var(--slate-ink);
+  --text-dek: var(--slate-dek);
+  --text-ui: var(--slate-muted);
+  --text-muted: var(--slate-muted);
+  --text-faint: var(--slate-faint);
+  --border-hairline: var(--slate-line);
+  --border-control: var(--slate-line-strong);
+  --sep-faint: var(--slate-line-strong);
+  --accent: var(--red-bright);
+  --accent-ink: var(--slate-bg);
+  --highlight: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 ::selection {
   background: var(--accent);
-  color: #fff;
+  color: var(--accent-ink);
 }
 
 // =============================================================================
 // Text roles
 // =============================================================================
 
+// Quiet section kicker: small sans caps in the muted ink.
 .t-kicker {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.16em;
-  text-transform: uppercase;
-}
-
-.t-meta {
-  font-family: var(--font-mono);
-  font-size: 11.5px;
+  // Headings default to the serif (Bootstrap); the kicker is always body sans.
+  font-family: var(--#{$prefix}body-font-family);
+  font-size: 13px;
+  font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   color: var(--text-muted);
 }
 
-.t-lede {
-  font-family: var(--font-body);
-  font-style: italic;
-  font-size: 21px;
-  line-height: 1.5;
-  color: var(--text-dek);
+.t-meta {
+  font-size: 14px;
+  color: var(--text-muted);
 }
 
 .t-signature {
@@ -158,82 +150,47 @@
   border-bottom: 1px solid var(--border-hairline);
   background: var(--surface);
 
-  .masthead-inner {
-    max-width: var(--measure-page);
-    margin: 0 auto;
-    padding: 14px 22px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-
-    @include media-breakpoint-up(md) {
-      padding: 16px 40px;
-    }
-  }
-
   .masthead-brand {
-    font-family: var(--font-display);
-    font-size: 25px;
-    font-weight: 600;
-    letter-spacing: -0.02em;
+    font-size: 1.25rem;
+    letter-spacing: -0.01em;
     line-height: 1.2;
-  }
-
-  .masthead-nav {
-    display: flex;
-    align-items: center;
-    gap: 16px;
-
-    @include media-breakpoint-up(md) {
-      gap: 26px;
-    }
-
-    a {
-      font-family: var(--font-mono);
-      font-size: 12px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
   }
 }
 
-// Essay-hero masthead: a smoky wash of the page surface that fades out
-// over the image — no hard bar, but the nav stays on a calm backdrop.
+// Essay-hero masthead: a dark wash that fades into the hero's scrim, with
+// light nav type to match it in both themes.
 .masthead--smoke {
   border-bottom: 0;
   background: linear-gradient(
     180deg,
-    var(--surface) 0%,
-    color-mix(in srgb, var(--surface) 72%, transparent) 55%,
-    transparent 100%
+    rgba(14, 14, 18, 0.55) 0%,
+    rgba(14, 14, 18, 0) 100%
   );
   padding-bottom: 44px;
+
+  a,
+  .link-ui,
+  button {
+    color: #f5f3ee;
+  }
+
+  // The search and theme buttons are Svelte-scoped (two classes), so the
+  // extra .masthead class is needed to outrank them.
+  &.masthead .search-trigger,
+  &.masthead .theme-toggle {
+    color: #f5f3ee;
+    background: rgba(14, 14, 18, 0.35);
+    border-color: rgba(245, 243, 238, 0.35);
+  }
+
+  &.masthead .theme-toggle {
+    background: transparent;
+  }
 }
 
 // Homepage masthead: no wordmark (the hero is the wordmark), no rule
 .masthead--home {
   border-bottom: 0;
-
-  .masthead-inner {
-    justify-content: flex-end;
-  }
-}
-
-// Tighten the masthead on small screens
-@include media-breakpoint-down(md) {
-  .masthead .masthead-brand {
-    font-size: 19px;
-  }
-
-  .masthead .masthead-nav {
-    gap: 12px;
-
-    a {
-      font-size: 11px;
-      letter-spacing: 0.08em;
-    }
-  }
 }
 
 // =============================================================================
@@ -344,28 +301,17 @@
     padding: 76px 0 64px;
   }
 
-  // Script wordmark, per the original blog: name + "Code & Content"
+  // Serif name (size from Bootstrap's display "hero" size) with
+  // "Code & Content" right-aligned under it.
   .hero-name {
-    font-size: clamp(64px, 13vw, 170px);
-    line-height: 1.1;
-    font-weight: 400;
+    letter-spacing: -0.02em;
     color: var(--text-strong);
-    margin: 0;
   }
 
   .hero-tagline {
-    font-family: var(--font-display);
-    font-size: clamp(20px, 2.2vw, 26px);
-    color: var(--text-muted);
-    text-align: right;
-    margin-top: 18px;
-  }
-
-  .hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px 32px;
-    margin-top: 48px;
+    font-size: clamp(1.4rem, 2.6vw, 2rem);
+    line-height: 1.2;
+    margin-top: 28px;
   }
 }
 
@@ -374,26 +320,15 @@
 // =============================================================================
 
 .section-head {
-  display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  margin-bottom: 8px;
-
-  .section-label {
-    color: var(--text-strong);
-  }
+  margin-bottom: 28px;
 
   .section-more {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.1em;
-    text-transform: uppercase;
+    font-size: 15px;
     color: var(--accent);
     text-decoration: none;
-    transition: opacity 0.15s ease;
-
+    // Hover cue is an underline: dimming the accent dropped it below 4.5:1.
     &:hover {
-      opacity: 0.65;
+      text-decoration: underline;
     }
   }
 }
@@ -544,62 +479,44 @@
 // Featured essay (home)
 // =============================================================================
 
-.featured-grid {
-  display: grid;
-  gap: 24px;
-  align-items: center;
+// Layout is a Bootstrap row; these set the type the utilities can't.
+.featured-title {
+  font-size: clamp(1.8rem, 3.4vw, 2.4rem);
+  line-height: 1.15;
+  color: var(--accent);
+  text-decoration: none;
 
-  @include media-breakpoint-up(md) {
-    grid-template-columns: 1.25fr 1fr;
-    gap: 44px;
+  &:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
+}
 
-  .featured-title {
-    display: block;
-    font-family: var(--font-display);
-    font-size: clamp(27px, 3.8vw, 44px);
-    line-height: 1.08;
-    font-weight: 500;
-    letter-spacing: -0.02em;
-    color: var(--text-strong);
-    text-decoration: none;
-    transition: color 0.15s ease;
+.featured-dek {
+  font-size: 1.25rem;
+  line-height: 1.5;
+  color: var(--text-body);
 
-    &:hover {
-      color: var(--accent);
-    }
+  p {
+    margin: 0;
   }
+}
 
-  .featured-dek {
-    margin: 18px 0 0;
-    font-family: var(--font-body);
-    font-size: 17px;
-    line-height: 1.55;
-    color: var(--text-dek);
-    max-width: 46ch;
+// Home "Latest posts": date column, then the serif title.
+.post-row-date {
+  flex: 0 0 8rem;
+  font-variant-numeric: tabular-nums;
+}
 
-    @include media-breakpoint-up(md) {
-      font-size: 19px;
-    }
+.post-row-title {
+  flex: 1 1 24rem;
+  font-size: 1.35rem;
+  line-height: 1.3;
+}
 
-    p {
-      margin: 0;
-      display: inline;
-    }
-  }
-
-  .featured-banner {
-    aspect-ratio: 4 / 3;
-    border-radius: 8px;
-    border: 1px solid var(--border-hairline);
-    overflow: hidden;
-
-    img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-  }
+.project-card-title {
+  font-size: 1.6rem;
+  line-height: 1.2;
 }
 
 // =============================================================================
@@ -608,29 +525,25 @@
 
 .article-header {
   .article-meta {
-    display: flex;
-    flex-wrap: wrap;
     gap: 10px 14px;
-    margin-bottom: 20px;
+    margin-top: 14px;
   }
 
   .article-title {
-    font-size: clamp(34px, 4.5vw, 52px);
-    line-height: 1.05;
-    font-weight: 500;
-    letter-spacing: -0.025em;
+    font-size: clamp(2.2rem, 4.5vw, 3.2rem);
+    line-height: 1.12;
+    letter-spacing: -0.01em;
     color: var(--text-strong);
-    margin: 0;
   }
 }
 
-// First paragraph of a post body = the dek/standfirst (the excerpt).
-// Posts read in the sans body face, so the dek stays sans too — just
-// larger and inked in the dek color (italic serif clashed here).
+// First paragraph of a post body = the lede (the excerpt): larger serif
+// in full ink over the sans body copy.
 .article-body > p:first-child {
-  font-size: 22px;
-  line-height: 1.55;
-  color: var(--text-dek);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.45;
+  color: var(--text-strong);
 }
 
 .article-body {
@@ -645,8 +558,9 @@
   }
 
   h2 {
-    font-size: 30px;
-    margin: 44px 0 16px;
+    font-size: 2rem;
+    line-height: 1.2;
+    margin: 48px 0 16px;
   }
 
   h3 {
@@ -725,14 +639,42 @@
   }
 }
 
-// Watch / Code callout cards
-.callout-cards {
+// Project artifact links: one mono line between hairline rules, read like
+// the metadata line under a paper title. Each dot trails its item, so a
+// line that wraps on a phone never starts with a stray dot.
+.project-links {
   display: flex;
-  gap: 16px;
-  margin: 36px 0;
   flex-wrap: wrap;
+  align-items: center;
+  row-gap: 6px;
+  list-style: none;
+  padding: 12px 0;
+  margin: 0 0 48px;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  li:not(:last-child)::after {
+    content: "\00b7";
+    color: var(--text-muted);
+    padding: 0 14px;
+  }
+
+  a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
 }
 
+// Demo callout card on project pages
 .callout-card {
   flex: 1 1 240px;
   border: 1px solid var(--border-hairline);
@@ -833,17 +775,23 @@
   }
 }
 
-// Full-bleed hero variant (essay with art). The image is masked so it
-// blends into the page surface — a gradual fade upward from the bottom,
-// intersected with a 45° fade from the bottom-left corner (the original
-// blog's banner treatment). Type is theme-colored with a surface halo.
+// Full-bleed hero variant (essay with art). A dark scrim over the whole
+// image carries light type, so the hero reads the same in both themes and
+// any future art works without a matching background (Matt, November 26:
+// the surface-colored outline over a faded image was hard to read).
+$hero-ink: #f5f3ee;
+$hero-ink-muted: rgba(245, 243, 238, 0.82);
+$hero-accent: #f0707c; // the dark-theme link red, legible on the scrim
+$hero-scrim: #0e0e12;
+
 .essay-hero {
   position: relative;
   min-height: 420px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; // smoke masthead top, nameplate bottom
-  background-color: var(--surface);
+  justify-content: space-between; // masthead top, nameplate bottom
+  background-color: $hero-scrim;
+  margin-bottom: 24px;
 
   @include media-breakpoint-up(md) {
     min-height: 560px;
@@ -858,27 +806,19 @@
       height: 100%;
       object-fit: cover;
       object-position: right;
+    }
 
-      -webkit-mask-image:
-        linear-gradient(
-          to top,
-          transparent 0%,
-          rgba(0, 0, 0, 0.075) 15%,
-          black 70%
-        ),
-        linear-gradient(45deg, transparent 5%, black 40%);
-
-      mask-image:
-        linear-gradient(
-          to top,
-          transparent 0%,
-          rgba(0, 0, 0, 0.075) 15%,
-          black 70%
-        ),
-        linear-gradient(45deg, transparent 5%, black 40%);
-
-      -webkit-mask-composite: intersect;
-      mask-composite: intersect;
+    // Darker at the bottom where the dek and meta sit.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba($hero-scrim, 0.62) 0%,
+        rgba($hero-scrim, 0.55) 35%,
+        rgba($hero-scrim, 0.8) 100%
+      );
     }
   }
 
@@ -892,27 +832,31 @@
       padding: 72px 40px 48px;
     }
 
-    // Crisp 1px four-corner outline in the surface color (the original
-    // blog's banner-text treatment) — keeps large type sharp over the
-    // image, unlike a blurred halo.
     .nameplate {
-      $outline: color-mix(in srgb, var(--surface) 40%, transparent);
+      .nameplate-title {
+        border-color: rgba(245, 243, 238, 0.75);
 
-      .nameplate-title h1,
-      .nameplate-dek {
-        text-shadow:
-          -1px -1px 0 #{$outline},
-          1px -1px 0 #{$outline},
-          -1px 1px 0 #{$outline},
-          1px 1px 0 #{$outline};
+        h1 {
+          color: $hero-ink;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+          .text-primary {
+            color: $hero-accent !important; // beats Bootstrap's utility
+          }
+        }
       }
 
-      // Small mono lines get a frosted smoke chip instead — an outline
-      // can't save 10px type over a busy image.
+      .nameplate-dek {
+        color: $hero-ink-muted;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+
+      // Small mono lines sit on dark chips: no shadow saves 10px type
+      // over a busy image.
       .nameplate-top span,
       .nameplate-meta {
-        color: var(--text-body);
-        background: color-mix(in srgb, var(--surface) 62%, transparent);
+        color: $hero-ink;
+        background: rgba($hero-scrim, 0.45);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         border-radius: 5px;
@@ -923,8 +867,75 @@
         width: fit-content;
         margin-left: auto;
         margin-right: auto;
+
+        a {
+          color: $hero-accent;
+        }
       }
     }
+  }
+}
+
+// Post hero: the banner image under a scrim with the title in light type,
+// sized down from the essay hero so posts and essays read as one family.
+.post-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+  background-color: $hero-scrim;
+
+  @include media-breakpoint-up(md) {
+    min-height: 300px;
+  }
+
+  .post-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba($hero-scrim, 0.45),
+      rgba($hero-scrim, 0.82)
+    );
+  }
+
+  .post-hero-content {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 32px;
+  }
+
+  .post-hero-inner {
+    max-width: var(--measure-read);
+  }
+
+  .article-title {
+    color: $hero-ink;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .article-meta,
+  .t-meta {
+    color: $hero-ink-muted;
+  }
+
+  a {
+    color: $hero-accent;
+  }
+
+  .text-accent {
+    color: $hero-accent !important; // beats the utility's own !important
   }
 }
 
@@ -1102,48 +1113,25 @@
 
 .site-footer {
   margin-top: 64px;
-  border-top: 1px solid var(--border-hairline);
 
   @include media-breakpoint-up(md) {
     margin-top: 92px;
   }
 
-  .site-footer-inner {
-    max-width: var(--measure-page);
-    margin: 0 auto;
-    padding: 36px 22px 44px;
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    flex-wrap: wrap;
-
-    @include media-breakpoint-up(md) {
-      padding: 44px 40px;
-    }
-  }
-
+  // Serif MH tile in inverted ink. Bootstrap has no theme-flipping
+  // "ink" background utility, so the colors come from the tokens.
   .footer-mark {
-    font-family: var(--font-script);
-    font-size: 30px;
-    color: var(--text-strong);
+    width: 52px;
+    height: 52px;
+    font-size: 22px;
+    letter-spacing: -0.03em;
+    // Newsreader's ascent outweighs its descent, so flex centering leaves
+    // the caps about 2.5px high (measured 16px above, 21px below); this
+    // padding moves the centered line down by half its height.
+    padding-top: 5px;
+    background: var(--text-strong);
+    color: var(--surface);
     text-decoration: none;
-  }
-
-  .footer-links {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 14px 22px;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-
-    a {
-      font-family: var(--font-mono);
-      font-size: 11.5px;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-    }
   }
 }
 

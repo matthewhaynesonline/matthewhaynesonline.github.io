@@ -30,6 +30,7 @@
       <p class="nameplate-dek">{{ page.excerpt | strip_html | strip_newlines }}</p>
 
       <div class="nameplate-meta">{{ read_time }} min read</div>
+      {% include project_backlink.html class="nameplate-meta mt-2" %}
     </div>
     {% endcapture %}
 
@@ -53,30 +54,17 @@
     </div>
     {% endif %}
 
-    <div class="container-fluid main-container mt-2">
-      <div class="row page-layout">
-        <div class="col-12 col-md-4 col-lg-3 mb-4">
-          <div id="in-page-nav" data-svelte-component="InPageNav"></div>
-        </div>
+    {% comment %} The excerpt is the dek, already shown in the nameplate. {% endcomment %}
+    {% assign essay_body = content | replace_first: page.excerpt, "" %}
 
-        <div class="col-12 col-md-8 col-lg-9 d-flex justify-content-center">
-          <div id="main-content">
-            <div class="essay-body">
-              {% comment %} The excerpt is the dek, already shown in the nameplate. {% endcomment %}
-              {{ content | replace_first: page.excerpt, "" }}
-            </div>
-
-            <div class="essay-signoff">
-              <div class="essay-signoff-name t-signature">{{ site.author.name }}</div>
-              <div class="essay-signoff-meta">{{ page.date | date: "%b %d, %Y" }}</div>
-            </div>
-
-            <div class="mb-3" data-svelte-component="BackToTop"></div>
-            {% include page_prev_next.html %}
-          </div>
-        </div>
-      </div>
+    {% capture essay_signoff %}
+    <div class="essay-signoff">
+      <div class="essay-signoff-name t-signature">{{ site.author.name }}</div>
+      <div class="essay-signoff-meta">{{ page.date | date: "%b %d, %Y" }}</div>
     </div>
+    {% endcapture %}
+
+    {% include reading_layout.html back_url="/essays.html" back_label="&larr; Essays" body=essay_body body_class="essay-body" after=essay_signoff %}
 
     {% include footer.html %}
   </body>

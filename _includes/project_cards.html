@@ -1,0 +1,17 @@
+{% assign projects = site.projects | sort: 'order' %}
+<div class="row row-cols-1 row-cols-md-2 g-4 g-md-5">
+  {% for project in projects %}
+  <div class="col">
+    <a class="project-card link-plain d-flex flex-column gap-2 h-100" href="{{ project.url | relative_url }}">
+      <div class="project-card-title font-serif fw-semibold">{{ project.title | escape }}</div>
+      {% include project_kicker.html project=project %}
+      {% if project.image %}
+      <div class="ratio ratio-16x9 rounded-3 overflow-hidden border my-2">
+        <img class="object-fit-cover" src="{{ project.image | relative_url }}" alt="" />
+      </div>
+      {% endif %}
+      {% if project.abstract %}<p class="text-body-secondary mb-0">{{ project.abstract | escape }}</p>{% endif %}
+    </a>
+  </div>
+  {% endfor %}
+</div>

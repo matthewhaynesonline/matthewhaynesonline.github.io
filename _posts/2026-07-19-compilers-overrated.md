@@ -1,13 +1,16 @@
 ---
 layout: blog
 title: "Compilers are Overrated"
+project: crap
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/crap/crap-banner.png"
+banner_position: "right"
+image: "/assets/images/crap/crap-banner.png"
 yt_id: "55IBMzFQNYU"
 gh_url: "https://github.com/matthewhaynesonline/crap-public"
 ---
 
-/s
+This started the way most bad things do: Microsoft Teams.
 
 <!--more-->
 
@@ -25,8 +28,6 @@ gh_url: "https://github.com/matthewhaynesonline/crap-public"
     </ul>
   </div>
 </div>
-
-This started the way most bad things do: Microsoft Teams.
 
 <div class="chat-log ps-5" markdown="1">
 
@@ -367,7 +368,7 @@ After yet more tweaking, a 38.5 hour training run (training models on mac is pai
 
 So: did the model learn or did it just memorize? Both? I think both.
 
-Here’s the bottom line: on a held out test set (strings and exit codes that appear nowhere in training) CRAP emitted a correct executable hex binary about **87%** of the time, everytime. For a ["2B" param](https://ai.google.dev/gemma/docs/core#key-considerations-for-memory-planning) model coughing up raw machine code from scratch, not too shabby!
+Here’s the bottom line: CRAP v1.1 (LoRA on Gemma-4-E2B-it) passed 20 of 23 items (87.0%) for tiny Linux x86-64 ELF programs that print a short string and/or exit with a code. This legacy validation split also guided checkpoint selection and corpus development; it was not an untouched final test. Separately, it passed 26 of 40 out of distribution novel-string items (65%). [Technical report, sections 7-9](https://github.com/matthewhaynesonline/crap-public/blob/main/paper/paper.pdf). For a ["2B" param](https://ai.google.dev/gemma/docs/core#key-considerations-for-memory-planning) model coughing up raw machine code from scratch, not too shabby!
 
 In support of learning: I asked it to print `boop`, a phrase that appears nowhere in the training data and it emitted hex that ran and printed exactly that. (The eval grades behavior, not bytes: did it run, did it print the right thing, did it exit clean.)
 

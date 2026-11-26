@@ -6,6 +6,8 @@
 
 <article class="index-row {% if show_thumb %}index-row--thumb{% endif %}">
   <div class="index-meta">
+    {% comment %} kind (optional): a type label such as "Post" or "Essay". {% endcomment %}
+    {% if include.kind %}<div class="t-kicker text-accent">{{ include.kind }}</div>{% endif %}
     <div>{{ post.date | date: "%b %d, %Y" }}</div>
     <div>{{ read_time }} min read</div>
   </div>

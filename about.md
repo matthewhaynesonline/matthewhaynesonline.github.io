@@ -1,0 +1,21 @@
+---
+layout: default
+title: "About"
+---
+
+I write and build under the name Matthew Haynes. Started as a coder but now more focused on ML / AI and research.
+
+#### Contact
+
+For project questions or problems, open an issue on the [project repos](https://github.com/matthewhaynesonline). For a video discussion, leave a comment on [YouTube](https://www.youtube.com/@matthewhaynesonline).
+
+```
+ /$$$$$$$$ /$$   /$$  /$$$$$$  /$$   /$$ /$$   /$$  /$$$$$$
+|__  $$__/| $$  | $$ /$$__  $$| $$$ | $$| $$  /$$/ /$$__  $$
+   | $$   | $$  | $$| $$  \ $$| $$$$| $$| $$ /$$/ | $$  \__/
+   | $$   | $$$$$$$$| $$$$$$$$| $$ $$ $$| $$$$$/  |  $$$$$$
+   | $$   | $$__  $$| $$__  $$| $$  $$$$| $$  $$   \____  $$
+   | $$   | $$  | $$| $$  | $$| $$\  $$$| $$\  $$  /$$  \ $$
+   | $$   | $$  | $$| $$  | $$| $$ \  $$| $$ \  $$|  $$$$$$/
+   |__/   |__/  |__/|__/  |__/|__/  \__/|__/  \__/ \______/
+```

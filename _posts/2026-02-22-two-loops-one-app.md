@@ -3,6 +3,7 @@ layout: blog
 title: "What If Python Code Could Run Like Rust?"
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/pyper/pyper-banner.png"
+image: "/assets/images/pyper/pyper-banner.png"
 yt_id: "u8VYgITTsnw"
 gh_url: "https://github.com/matthewhaynesonline/Pyper"
 ---
@@ -590,7 +591,10 @@ Python stays clean and simple. Rust handles the all the hard stuff. Neither side
 
 Let's find out if all that effort was even worth it. I should mention that benchmarks, especially the simple ones for this project, never really tell the full story. However, I do think these benchmarks are useful as a rough gauge.
 
-<img class="img-fluid rounded" src='{{"/assets/images/pyper/charts-only-py.png"  | relative_url }}'  alt="Benchmark">
+<figure class="figure figure-wide d-block">
+<img class="figure-img img-fluid rounded-3 w-100 mb-0" src='{{"/assets/images/pyper/charts-only-py.png"  | relative_url }}'  alt="Benchmark">
+<figcaption class="figure-caption"><strong>Pyper against the other Python servers.</strong> Requests per second (left) and peak memory (right) in the CPU bound test: Pyper handles about 39,000 requests a second, roughly 75% more than FastAPI's 22,000, and uses less memory than FastAPI or either Flask mode.</figcaption>
+</figure>
 
 **You love to see it.** We smashed the throughput and slashed the memory usage. Okay, that's all Folks!
 
@@ -598,7 +602,10 @@ Huh? What about Go and pure Rust?
 
 Well...
 
-<img class="img-fluid rounded" src='{{"/assets/images/pyper/charts-full.png"  | relative_url }}'  alt="Benchmark">
+<figure class="figure figure-wide d-block">
+<img class="figure-img img-fluid rounded-3 w-100 mb-0" src='{{"/assets/images/pyper/charts-full.png"  | relative_url }}'  alt="Benchmark">
+<figcaption class="figure-caption"><strong>The same test with Go and pure Rust added.</strong> On the full scale, Axum leads at about 202,000 requests a second and Go at about 107,000, roughly five and nearly three times Pyper, and both use less memory than any of the Python servers.</figcaption>
+</figure>
 
 Pesky y axis scaling strikes again...
 
@@ -618,7 +625,7 @@ Also, thread counts were normalized; each framework was given 5 OS threads:
 #### I/O Bound Results
 
 <div class="table-responsive mb-4">
-   <table class="table table-striped align-middle">
+   <table class="table table-bordered table-paper align-middle">
      <thead>
        <tr>
          <th scope="col">Framework</th>
@@ -631,7 +638,7 @@ Also, thread counts were normalized; each framework was given 5 OS threads:
        <tr>
          <td>Axum</td>
          <td>~244</td>
-         <td>10 MB</td>
+         <td class="table-best">10 MB</td>
          <td>5</td>
        </tr>
        <tr>
@@ -640,8 +647,8 @@ Also, thread counts were normalized; each framework was given 5 OS threads:
          <td>21 MB</td>
          <td>5</td>
        </tr>
-       <tr class="fw-bold">
-         <td>Pyper (hybrid)</td>
+       <tr class="table-subject">
+         <td>Pyper<span class="table-sublabel">hybrid</span></td>
          <td>~244</td>
          <td>36 MB</td>
          <td>5</td>
@@ -653,13 +660,13 @@ Also, thread counts were normalized; each framework was given 5 OS threads:
          <td>5</td>
        </tr>
        <tr>
-         <td>Flask (threaded)</td>
+         <td>Flask<span class="table-sublabel">threaded</span></td>
          <td>~221</td>
          <td>58 MB</td>
          <td>248</td>
        </tr>
        <tr>
-         <td>Flask (single)</td>
+         <td>Flask<span class="table-sublabel">single</span></td>
          <td>~1</td>
          <td>39 MB</td>
          <td>1</td>
@@ -675,7 +682,7 @@ For the I/O results: **Rust, Go, and the Pyper hybrid are essentially identical*
 #### CPU Bound Results
 
 <div class="table-responsive mb-4">
-   <table class="table table-striped align-middle">
+   <table class="table table-bordered table-paper align-middle">
      <thead>
        <tr>
          <th scope="col">Framework</th>
@@ -687,8 +694,8 @@ For the I/O results: **Rust, Go, and the Pyper hybrid are essentially identical*
      <tbody>
        <tr>
          <td>Axum</td>
-         <td>~202,000</td>
-         <td>13 MB</td>
+         <td class="table-best">~202,000</td>
+         <td class="table-best">13 MB</td>
          <td>5</td>
        </tr>
        <tr>
@@ -697,8 +704,8 @@ For the I/O results: **Rust, Go, and the Pyper hybrid are essentially identical*
          <td>20 MB</td>
          <td>5</td>
        </tr>
-       <tr class="fw-bold">
-         <td>Pyper (hybrid)</td>
+       <tr class="table-subject">
+         <td>Pyper<span class="table-sublabel">hybrid</span></td>
          <td>~39,000</td>
          <td>38 MB</td>
          <td>5</td>
@@ -710,13 +717,13 @@ For the I/O results: **Rust, Go, and the Pyper hybrid are essentially identical*
          <td>5</td>
        </tr>
        <tr>
-         <td>Flask (threaded)</td>
+         <td>Flask<span class="table-sublabel">threaded</span></td>
          <td>~1,600</td>
          <td>45 MB</td>
          <td>47</td>
        </tr>
        <tr>
-         <td>Flask (single)</td>
+         <td>Flask<span class="table-sublabel">single</span></td>
          <td>~1,600</td>
          <td>43 MB</td>
          <td>1</td>

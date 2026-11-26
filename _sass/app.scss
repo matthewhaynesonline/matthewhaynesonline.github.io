@@ -37,12 +37,119 @@ code.highlighter-rouge {
   font-family: var(--font-mono);
 }
 
+// Callout: a Bootstrap .card on the raised paper surface. Content opens with
+// a bold run-in label (<strong>Label.</strong> ...), set in full ink.
 .text-bg-callout {
-  color: $body-color-dark !important;
-  background-color: $callout-bg !important;
+  --#{$prefix}card-bg: var(--surface-raised);
+  --#{$prefix}card-color: var(--text-body);
+  --#{$prefix}card-border-width: 0;
+  --#{$prefix}card-border-radius: 10px;
+  font-size: 1rem;
+  margin-bottom: $paragraph-margin-bottom;
 
-  a {
-    color: $callout-accent;
+  strong {
+    color: var(--text-strong);
+  }
+
+  // A linked run-in label keeps the link cue (accent, underlined); accent
+  // clears 4.5:1 on the raised surface in both themes.
+  a > strong {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+}
+
+// Figures (Bootstrap .figure / .figure-img / .figure-caption). A wide figure
+// breaks out of the reading column; its caption stays at the column's width.
+// Bootstrap has no breakout helper, so the width and the negative left margin
+// are computed here. Below lg the column already spans the viewport. At xl
+// the cap is the 8/12 reading column, so a figure never runs under the rail.
+.figure-wide {
+  --figure-width: 100%;
+  width: var(--figure-width);
+  margin-left: calc((100% - var(--figure-width)) / 2);
+
+  @include media-breakpoint-up(lg) {
+    --figure-width: min(var(--measure-wide), 100vw - 6rem);
+  }
+
+  @include media-breakpoint-up(xl) {
+    --figure-width: min(var(--measure-wide), 66.666vw - #{$grid-gutter-width});
+  }
+}
+
+// Figure captions, for wide figures and widget embeds alike: a reading-width
+// block centered on the column, so a wide figure's caption lines up with the
+// body text and stays clear of the rail, with its text left-aligned (after
+// Goodfire's essay). Figures get room above and below so captions don't
+// crowd the next paragraph; wide ones get a little more.
+.figure {
+  margin-bottom: 2.5rem !important; // outranks the mb-4 on embeds
+}
+
+.figure-wide {
+  margin-top: 2.5rem;
+  margin-bottom: 3rem !important;
+}
+
+.figure-caption {
+  max-width: var(--measure-read);
+  margin: 1.25rem auto 0;
+  line-height: 1.5;
+  text-align: left;
+
+  strong {
+    color: var(--text-strong);
+  }
+}
+
+// Essay text runs narrower than the post column; match it so wide-figure
+// captions start where the paragraphs do.
+.essay-body .figure-caption {
+  max-width: var(--measure-prose);
+}
+
+// Paper tables (after the Opus 5.5 announcement's benchmark table; use with
+// .table-bordered): a full hairline grid instead of zebra stripes, the
+// comparison's subject row tinted and outlined in the accent
+// (.table-subject), a neutral fill where another row wins a column
+// (.table-best) and a muted second line under a row name (.table-sublabel).
+.table-paper {
+  --#{$prefix}table-border-color: color-mix(in srgb, var(--text-strong) 28%, transparent);
+
+  > :not(caption) > * > * {
+    padding: 0.75rem 0.9rem;
+  }
+
+  thead th {
+    font-weight: $font-weight-semibold;
+  }
+
+  .table-subject > * {
+    --#{$prefix}table-bg-state: var(--highlight);
+    font-weight: $font-weight-semibold;
+    border-top: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  .table-subject > :first-child {
+    border-left: 1.5px solid var(--accent);
+  }
+
+  .table-subject > :last-child {
+    border-right: 1.5px solid var(--accent);
+  }
+
+  .table-best {
+    --#{$prefix}table-bg-state: color-mix(in srgb, var(--text-strong) 12%, transparent);
+    font-weight: $font-weight-semibold;
+  }
+
+  .table-sublabel {
+    display: block;
+    font-size: 0.8em;
+    font-weight: $font-weight-normal;
+    color: var(--text-muted);
   }
 }
 
@@ -87,117 +194,16 @@ img.img-fluid {
 // Reading pages
 // =============================================================================
 
+// Layout lives in _includes/reading_layout.html (Bootstrap grid + sticky
+// utility). The column width is the one value the grid can't express.
 #main-content {
   max-width: var(--measure-read);
-  width: 100%;
-  margin-left: auto;
-  margin-right: auto;
+}
 
-  // Compensate for the nav column to optically center in the viewport.
-  @include media-breakpoint-up(md) {
-    margin-left: 0;
-  }
-
-  @include media-breakpoint-up(lg) {
-    margin-left: 2%;
-  }
-
+// The pinned rail scrolls on its own when its contents run past the window.
+.reading-rail {
   @include media-breakpoint-up(xl) {
-    margin-left: 7%;
-  }
-}
-
-#in-page-nav {
-  @include media-breakpoint-up(md) {
-    position: sticky;
-    top: 3rem;
-    right: 0;
-    z-index: 2;
-    height: calc(100vh - 5rem);
-    overflow-y: auto;
-  }
-}
-
-.back-link {
-  font-family: var(--font-mono);
-  font-size: 12px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-}
-
-// =============================================================================
-// Post banner — wide strip that fades into the page surface
-// =============================================================================
-
-// Wraps the banner + smoky masthead so the nav overlays the image and
-// blends down into the page (same treatment as the essay hero).
-.post-hero {
-  position: relative;
-
-  .masthead {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    z-index: 1;
-  }
-
-  // Keep the strip tall enough that the overlaid nav stays on the image
-  // even at narrow widths.
-  .banner {
-    min-height: 110px;
-  }
-}
-
-.banner {
-  width: 100%;
-  aspect-ratio: 10 / 1;
-  max-height: 200px;
-  overflow: hidden;
-
-  @include media-breakpoint-down(xl) {
-    aspect-ratio: 8 / 1;
-    max-height: none;
-  }
-
-  @include media-breakpoint-down(lg) {
-    aspect-ratio: 6 / 1;
-  }
-
-  @include media-breakpoint-down(md) {
-    aspect-ratio: 5 / 1;
-  }
-
-  @include media-breakpoint-down(sm) {
-    aspect-ratio: 4 / 1;
-  }
-
-  img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: right;
-
-    -webkit-mask-image:
-      linear-gradient(
-        to top,
-        transparent 0%,
-        rgba(0, 0, 0, 0.075) 10%,
-        black 60%
-      ),
-      linear-gradient(45deg, transparent 5%, black 40%);
-
-    mask-image:
-      linear-gradient(
-        to top,
-        transparent 0%,
-        rgba(0, 0, 0, 0.075) 10%,
-        black 60%
-      ),
-      linear-gradient(45deg, transparent 5%, black 40%);
-
-    -webkit-mask-composite: intersect;
-    mask-composite: intersect;
+    max-height: 100vh;
   }
 }
 
@@ -220,13 +226,5 @@ img.img-fluid {
     transform-origin: left center !important;
     max-width: 100% !important;
     transform: none !important;
-  }
-}
-
-.main-container {
-  padding-top: 2rem;
-
-  @include media-breakpoint-up(md) {
-    padding-top: 3rem;
   }
 }
