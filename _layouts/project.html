@@ -6,8 +6,11 @@
 
     {% capture project_header %}
     <div class="article-header mb-5">
-      <div class="t-kicker mb-3">Research project{% if page.year %} / {{ page.year }}{% endif %}</div>
+      {% include project_kicker.html project=page class="mb-3" %}
       <h1 class="article-title mb-0">{{ page.title | escape }}</h1>
+      {% if page.image %}
+      <img class="project-hero img-fluid rounded-3 border w-100 mt-4" src="{{ page.image | relative_url }}" alt="" />
+      {% endif %}
     </div>
     {% endcapture %}
 
@@ -16,6 +19,7 @@
     {% if page.abstract %}<p>{{ page.abstract | escape }}</p>{% endif %}
     {% include blog_links.html %}
     {{ content }}
+    {% include project_writing.html slug=page.slug %}
     {% endcapture %}
 
     <main>

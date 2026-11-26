@@ -30,6 +30,7 @@
       <p class="nameplate-dek">{{ page.excerpt | strip_html | strip_newlines }}</p>
 
       <div class="nameplate-meta">{{ read_time }} min read</div>
+      {% include project_backlink.html class="nameplate-meta mt-2" %}
     </div>
     {% endcapture %}
 

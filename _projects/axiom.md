@@ -2,10 +2,11 @@
 layout: project
 title: "Axiom: measuring judgments in embedding models"
 year: 2026
+category: "Research"
 order: 2
 abstract: "Axiom compares how embedding models position ideologically loaded terms relative to judgment words. The project explores semantic axes, normalization and disagreements between models, with a paper, code and an interactive essay."
 image: "/assets/images/do-models-dream/axiom.png"
-paper_url: "https://raw.githubusercontent.com/matthewhaynesonline/Axiom/refs/heads/main/paper/paper.pdf"
+paper_url: "https://github.com/matthewhaynesonline/Axiom/blob/main/paper/paper.pdf"
 gh_url: "https://github.com/matthewhaynesonline/Axiom"
 yt_id: "xDg8kd9nopQ"
 ---
@@ -14,7 +15,7 @@ yt_id: "xDg8kd9nopQ"
 
 Embedding models turn text into geometric representations used in search and recommendation systems. Axiom asks how their representations of ideological terms relate to evaluative words, and how those relationships differ between models.
 
-The [interactive essay]({{ '/essays/do-models-dream.html' | relative_url }}) walks through semantic axis projection, normalization and the choices that shape the comparison. The [paper](https://raw.githubusercontent.com/matthewhaynesonline/Axiom/refs/heads/main/paper/paper.pdf) and [Hugging Face collection](https://huggingface.co/collections/matthewhaynesonline/axiom) provide the accompanying research artifacts.
+The [interactive essay]({{ '/essays/do-models-dream.html' | relative_url }}) walks through semantic axis projection, normalization and the choices that shape the comparison. The [paper](https://github.com/matthewhaynesonline/Axiom/blob/main/paper/paper.pdf) and [Hugging Face collection](https://huggingface.co/collections/matthewhaynesonline/axiom) provide the accompanying research artifacts.
 
 ## Interpretation
 

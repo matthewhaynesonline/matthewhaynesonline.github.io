@@ -1,8 +1,6 @@
 ---
 layout: default
 title: "About"
-# dek: "Matthew Haynes"
-# permalink: /about/
 ---
 
 I write and build under the name Matthew Haynes. Started as a coder but now more focused on ML / AI and research.

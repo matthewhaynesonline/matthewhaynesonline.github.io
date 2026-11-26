@@ -1,0 +1,10 @@
+{% comment %}
+  "Part of the X project" for a post or essay whose front matter sets
+  `project: <slug>`. Renders nothing when the slug matches no project.
+{% endcomment %}
+{% if page.project %}
+{% assign parent_project = site.projects | where: "slug", page.project | first %}
+{% if parent_project %}
+<div class="t-meta {{ include.class }}">Part of the <a href="{{ parent_project.url | relative_url }}">{{ parent_project.title | split: ":" | first | escape }} project</a></div>
+{% endif %}
+{% endif %}

@@ -2,6 +2,7 @@
 layout: project
 title: "CRAP: language models emitting executable bytes"
 year: 2026
+category: "Research"
 order: 1
 abstract: "Can a language model generate a working executable directly from a request? CRAP (Compiler Replacement for Assembling Programs) trains and evaluates that idea on tiny Linux programs. The evaluation runs the output and checks its behavior, so plausible bytes are not enough."
 image: "/assets/images/crap/crap-train.png"

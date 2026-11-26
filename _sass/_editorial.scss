@@ -1010,6 +1010,10 @@
     height: 52px;
     font-size: 22px;
     letter-spacing: -0.03em;
+    // Newsreader's ascent outweighs its descent, so flex centering leaves
+    // the caps about 2.5px high (measured 16px above, 21px below); this
+    // padding moves the centered line down by half its height.
+    padding-top: 5px;
     background: var(--text-strong);
     color: var(--surface);
     text-decoration: none;
