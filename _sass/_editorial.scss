@@ -157,17 +157,35 @@
   }
 }
 
-// Essay-hero masthead: a smoky wash of the page surface that fades out
-// over the image — no hard bar, but the nav stays on a calm backdrop.
+// Essay-hero masthead: a dark wash that fades into the hero's scrim, with
+// light nav type to match it in both themes.
 .masthead--smoke {
   border-bottom: 0;
   background: linear-gradient(
     180deg,
-    var(--surface) 0%,
-    color-mix(in srgb, var(--surface) 72%, transparent) 55%,
-    transparent 100%
+    rgba(14, 14, 18, 0.55) 0%,
+    rgba(14, 14, 18, 0) 100%
   );
   padding-bottom: 44px;
+
+  a,
+  .link-ui,
+  button {
+    color: #f5f3ee;
+  }
+
+  // The search and theme buttons are Svelte-scoped (two classes), so the
+  // extra .masthead class is needed to outrank them.
+  &.masthead .search-trigger,
+  &.masthead .theme-toggle {
+    color: #f5f3ee;
+    background: rgba(14, 14, 18, 0.35);
+    border-color: rgba(245, 243, 238, 0.35);
+  }
+
+  &.masthead .theme-toggle {
+    background: transparent;
+  }
 }
 
 // Homepage masthead: no wordmark (the hero is the wordmark), no rule
@@ -757,17 +775,23 @@
   }
 }
 
-// Full-bleed hero variant (essay with art). The image is masked so it
-// blends into the page surface — a gradual fade upward from the bottom,
-// intersected with a 45° fade from the bottom-left corner (the original
-// blog's banner treatment). Type is theme-colored with a surface halo.
+// Full-bleed hero variant (essay with art). A dark scrim over the whole
+// image carries light type, so the hero reads the same in both themes and
+// any future art works without a matching background (Matt, November 26:
+// the surface-colored outline over a faded image was hard to read).
+$hero-ink: #f5f3ee;
+$hero-ink-muted: rgba(245, 243, 238, 0.82);
+$hero-accent: #f0707c; // the dark-theme link red, legible on the scrim
+$hero-scrim: #0e0e12;
+
 .essay-hero {
   position: relative;
   min-height: 420px;
   display: flex;
   flex-direction: column;
-  justify-content: space-between; // smoke masthead top, nameplate bottom
-  background-color: var(--surface);
+  justify-content: space-between; // masthead top, nameplate bottom
+  background-color: $hero-scrim;
+  margin-bottom: 24px;
 
   @include media-breakpoint-up(md) {
     min-height: 560px;
@@ -782,27 +806,19 @@
       height: 100%;
       object-fit: cover;
       object-position: right;
+    }
 
-      -webkit-mask-image:
-        linear-gradient(
-          to top,
-          transparent 0%,
-          rgba(0, 0, 0, 0.075) 15%,
-          black 70%
-        ),
-        linear-gradient(45deg, transparent 5%, black 40%);
-
-      mask-image:
-        linear-gradient(
-          to top,
-          transparent 0%,
-          rgba(0, 0, 0, 0.075) 15%,
-          black 70%
-        ),
-        linear-gradient(45deg, transparent 5%, black 40%);
-
-      -webkit-mask-composite: intersect;
-      mask-composite: intersect;
+    // Darker at the bottom where the dek and meta sit.
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to bottom,
+        rgba($hero-scrim, 0.55) 0%,
+        rgba($hero-scrim, 0.45) 35%,
+        rgba($hero-scrim, 0.72) 100%
+      );
     }
   }
 
@@ -816,27 +832,31 @@
       padding: 72px 40px 48px;
     }
 
-    // Crisp 1px four-corner outline in the surface color (the original
-    // blog's banner-text treatment) — keeps large type sharp over the
-    // image, unlike a blurred halo.
     .nameplate {
-      $outline: color-mix(in srgb, var(--surface) 40%, transparent);
+      .nameplate-title {
+        border-color: rgba(245, 243, 238, 0.75);
 
-      .nameplate-title h1,
-      .nameplate-dek {
-        text-shadow:
-          -1px -1px 0 #{$outline},
-          1px -1px 0 #{$outline},
-          -1px 1px 0 #{$outline},
-          1px 1px 0 #{$outline};
+        h1 {
+          color: $hero-ink;
+          text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+
+          .text-primary {
+            color: $hero-accent !important; // beats Bootstrap's utility
+          }
+        }
       }
 
-      // Small mono lines get a frosted smoke chip instead — an outline
-      // can't save 10px type over a busy image.
+      .nameplate-dek {
+        color: $hero-ink-muted;
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+      }
+
+      // Small mono lines sit on dark chips: no shadow saves 10px type
+      // over a busy image.
       .nameplate-top span,
       .nameplate-meta {
-        color: var(--text-body);
-        background: color-mix(in srgb, var(--surface) 62%, transparent);
+        color: $hero-ink;
+        background: rgba($hero-scrim, 0.45);
         backdrop-filter: blur(8px);
         -webkit-backdrop-filter: blur(8px);
         border-radius: 5px;
@@ -847,6 +867,10 @@
         width: fit-content;
         margin-left: auto;
         margin-right: auto;
+
+        a {
+          color: $hero-accent;
+        }
       }
     }
   }

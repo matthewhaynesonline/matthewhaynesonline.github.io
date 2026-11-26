@@ -1,15 +1,17 @@
 {% comment %}
   Posts and essays whose front matter names this project (`project: <slug>`),
-  newest first. Param: slug (the project's file name without extension).
+  newest first, as the same teaser rows the Posts page uses, labeled Post or
+  Essay. Param: slug (the project's file name without extension).
 {% endcomment %}
 {% assign related_posts = site.posts | where: "project", include.slug %}
 {% assign related_essays = site.essays | where: "project", include.slug %}
 {% assign related = related_posts | concat: related_essays | sort: "date" | reverse %}
 {% if related.size > 0 %}
 <h2 id="writing">Related Writing</h2>
-<ul>
-  {% for doc in related %}
-  <li><a href="{{ doc.url | relative_url }}">{{ doc.title | strip_html | escape }}</a> <span class="t-meta">{{ doc.date | date: "%b %Y" }}</span></li>
+<ul class="index-list list-unstyled mt-3">
+  {% for post in related %}
+  {% if post.collection == "essays" %}{% assign writing_kind = "Essay" %}{% else %}{% assign writing_kind = "Post" %}{% endif %}
+  <li>{% include post_teaser.html kind=writing_kind %}</li>
   {% endfor %}
 </ul>
 {% endif %}
