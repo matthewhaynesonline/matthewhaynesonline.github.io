@@ -3,14 +3,19 @@
   {% include html_head.html %}
   <body>
     {% include header.html %}
-    {% include banner_img.html %}
 
-    {% capture post_header %}
-    <div class="mb-5">
+    {% capture post_title %}
       {% include title_date.html %}
       {% include project_backlink.html class="mt-2" %}
-    </div>
     {% endcapture %}
+
+    {% comment %} With a banner the title moves into the hero above the reading grid. {% endcomment %}
+    {% if page.banner_img %}
+      {% include post_hero.html title=post_title %}
+      {% assign post_header = "" %}
+    {% else %}
+      {% capture post_header %}<div class="mb-5">{{ post_title }}</div>{% endcapture %}
+    {% endif %}
 
     {% include reading_layout.html back_url="/posts.html" back_label="← Posts" header=post_header body=content body_class="article-body" %}
 

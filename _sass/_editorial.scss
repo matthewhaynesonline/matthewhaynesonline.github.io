@@ -876,6 +876,69 @@ $hero-scrim: #0e0e12;
   }
 }
 
+// Post hero: the banner image under a scrim with the title in light type,
+// sized down from the essay hero so posts and essays read as one family.
+.post-hero {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  min-height: 240px;
+  background-color: $hero-scrim;
+
+  @include media-breakpoint-up(md) {
+    min-height: 300px;
+  }
+
+  .post-hero-img {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+
+  &::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      to bottom,
+      rgba($hero-scrim, 0.35),
+      rgba($hero-scrim, 0.75)
+    );
+  }
+
+  .post-hero-content {
+    position: relative;
+    z-index: 1;
+    padding-bottom: 32px;
+  }
+
+  .post-hero-inner {
+    max-width: var(--measure-read);
+  }
+
+  .article-title {
+    color: $hero-ink;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .article-meta,
+  .t-meta {
+    color: $hero-ink-muted;
+  }
+
+  a {
+    color: $hero-accent;
+  }
+
+  .text-accent {
+    color: $hero-accent !important; // beats the utility's own !important
+  }
+}
+
 .essay-body {
   max-width: var(--measure-prose);
   margin: 0 auto;
