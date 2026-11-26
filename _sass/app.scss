@@ -78,23 +78,35 @@ code.highlighter-rouge {
   }
 }
 
-// Figure captions, for wide figures and widget embeds alike: left-aligned
-// under the figure's left edge at reading width (after Goodfire's essay),
-// with room above and a bottom margin on the figure so the next paragraph
-// doesn't crowd it.
+// Figure captions, for wide figures and widget embeds alike: a reading-width
+// block centered on the column, so a wide figure's caption lines up with the
+// body text and stays clear of the rail, with its text left-aligned (after
+// Goodfire's essay). Figures get room above and below so captions don't
+// crowd the next paragraph; wide ones get a little more.
 .figure {
-  margin-bottom: 2.25rem !important; // outranks the mb-4 on embeds
+  margin-bottom: 2.5rem !important; // outranks the mb-4 on embeds
+}
+
+.figure-wide {
+  margin-top: 2.5rem;
+  margin-bottom: 3rem !important;
 }
 
 .figure-caption {
   max-width: var(--measure-read);
-  margin: 1rem 0 0;
+  margin: 1.25rem auto 0;
   line-height: 1.5;
   text-align: left;
 
   strong {
     color: var(--text-strong);
   }
+}
+
+// Essay text runs narrower than the post column; match it so wide-figure
+// captions start where the paragraphs do.
+.essay-body .figure-caption {
+  max-width: var(--measure-prose);
 }
 
 // Paper tables (after the Opus 5.5 announcement's benchmark table; use with
