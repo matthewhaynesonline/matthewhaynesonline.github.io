@@ -78,14 +78,18 @@ code.highlighter-rouge {
     --figure-width: min(var(--measure-wide), 66.666vw - #{$grid-gutter-width});
   }
 
-  .figure-caption {
-    max-width: var(--measure-read);
-    margin: 0.875rem auto 0;
-    line-height: 1.5;
+}
 
-    strong {
-      color: var(--text-strong);
-    }
+// Figure captions, for wide figures and widget embeds alike: centered under
+// the figure at the reading width, in Bootstrap's small muted caption type.
+.figure-caption {
+  max-width: var(--measure-read);
+  margin: 0.875rem auto 0;
+  line-height: 1.5;
+  text-align: center;
+
+  strong {
+    color: var(--text-strong);
   }
 }
 
@@ -106,6 +110,50 @@ code.highlighter-rouge {
 
   .table-highlight-col-#{$column} > thead > tr:first-child > :nth-child(#{$column}) {
     border-top: 1.5px solid var(--accent);
+  }
+}
+
+// Paper tables (after the Opus 5.5 announcement's benchmark table; use with
+// .table-bordered): a full hairline grid instead of zebra stripes, the
+// comparison's subject row tinted and outlined in the accent
+// (.table-subject), a neutral fill where another row wins a column
+// (.table-best) and a muted second line under a row name (.table-sublabel).
+.table-paper {
+  --#{$prefix}table-border-color: color-mix(in srgb, var(--text-strong) 28%, transparent);
+
+  > :not(caption) > * > * {
+    padding: 0.75rem 0.9rem;
+  }
+
+  thead th {
+    font-weight: $font-weight-semibold;
+  }
+
+  .table-subject > * {
+    --#{$prefix}table-bg-state: var(--highlight);
+    font-weight: $font-weight-semibold;
+    border-top: 1.5px solid var(--accent);
+    border-bottom: 1.5px solid var(--accent);
+  }
+
+  .table-subject > :first-child {
+    border-left: 1.5px solid var(--accent);
+  }
+
+  .table-subject > :last-child {
+    border-right: 1.5px solid var(--accent);
+  }
+
+  .table-best {
+    --#{$prefix}table-bg-state: color-mix(in srgb, var(--text-strong) 12%, transparent);
+    font-weight: $font-weight-semibold;
+  }
+
+  .table-sublabel {
+    display: block;
+    font-size: 0.8em;
+    font-weight: $font-weight-normal;
+    color: var(--text-muted);
   }
 }
 

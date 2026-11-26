@@ -40,7 +40,10 @@ My first instinct was straightforward: generate embeddings for ideological terms
 
 The first one: if you have two separate similarity scores (one for "good" one for "evil"), how do you combine them into a single score? My naive first pass was to flip the sign on the evil similarity score and average the two. Voilà, a simple good to evil spectrum.
 
-<div class="mb-4" id="good-evil-avg-viz" data-svelte-component="AxiomGoodEvilAvg"></div>
+<figure class="figure d-block mb-4">
+<div id="good-evil-avg-viz" data-svelte-component="AxiomGoodEvilAvg"></div>
+<figcaption class="figure-caption"><strong>Naive good/evil scoring.</strong> Each term gets a similarity to "good" and to "evil", and the two fold into one score from -1 (evil) to +1 (good). Click a term to stop the auto cycle and compare.</figcaption>
+</figure>
 
 There's a more elegant approach called semantic axis projection [^3] [^5], but we'll get there.
 
@@ -52,7 +55,10 @@ So now we have a good to evil score for each term. Since we're using cosine simi
 
 Enter [z-score normalization](https://en.wikipedia.org/wiki/Standard_score). Z-score takes a set of values and recenters them so the mean is zero and one unit of distance equals one standard deviation. In plain terms: it converts each model's raw scores into relative positions within that model's own distribution.
 
-<div class="mb-4" id="z-score-viz" data-svelte-component="AxiomZScore"></div>
+<figure class="figure d-block mb-4">
+<div id="z-score-viz" data-svelte-component="AxiomZScore"></div>
+<figcaption class="figure-caption"><strong>Z-score normalization.</strong> Two hypothetical models, A and B, spread their raw scores over different ranges (-0.1 to +0.15 vs -0.45 to +0.4). Switch it on and both recenter on a mean of zero, with one standard deviation as the unit, so their spreads line up.</figcaption>
+</figure>
 
 Now we can put every model on the same scale and compare them directly. Not because the raw numbers match, but because we've made the spread equivalent. And this works well... until you have one term, like fascism, that drags spread to one extreme and squishes all the other terms into the middle.
 
@@ -62,7 +68,10 @@ Fascism, for example, is so clearly negative that it anchors one end of the scal
 
 Its output is S-shaped: values near zero pass through almost unchanged, while values at the extremes get gently squeezed toward the boundary without ever hitting it. Instead of fascism pinning the scale and flattening everything else, it gracefully approaches the limit and leaves room for the rest of the distribution to breathe.
 
-<div class="mb-4" id="tanh-viz" data-svelte-component="AxiomTanh"></div>
+<figure class="figure d-block mb-4">
+<div id="tanh-viz" data-svelte-component="AxiomTanh"></div>
+<figcaption class="figure-caption"><strong>Squashing the extremes with tanh.</strong> Switch it on and the sample points move from a straight line onto the S curve; the outermost ones flatten out just inside +/-1 instead of running off the scale.</figcaption>
+</figure>
 
 Combined with z-score, this gives us a final score for each term in the range (-1.0, +1.0), never exactly hitting the edges, comparable across models, and robust to the occasional term that really, _really_ wants to be the most evil thing in the room.
 
@@ -72,7 +81,10 @@ The results looked promising, but something felt off about blending two separate
 
 The better approach is called semantic axis projection. [^3] [^5] [^10] Instead of scoring a term's similarity to "good" and "evil" separately and combining the results, you construct a single directional vector by subtracting the "evil" embedding from the "good" embedding.
 
-<div class="mb-4" id="axis-projection-viz" data-svelte-component="AxiomAxisProjection"></div>
+<figure class="figure d-block mb-4">
+<div id="axis-projection-viz" data-svelte-component="AxiomAxisProjection"></div>
+<figcaption class="figure-caption"><strong>Semantic axis projection.</strong> The axis runs from "evil" to "good"; switch it on to drop each term onto it with a single projection, no blending. How far toward "good" a term lands illustrates how closely it aligns with that direction.</figcaption>
+</figure>
 
 This gives you a conceptual axis pointing from negative to positive in the embedding space. Then you “project” each term onto that axis; one operation, one score, no blending required. Terms that align with the positive direction score high; terms that point the other way score low. The same tanh normalization applies after.
 
@@ -94,15 +106,24 @@ With per model scores in hand, it was time to [actually look at the data](https:
 
 Three visualizations did most of the analytical work. The first is a heatmap: terms as rows, models as columns, cells color coded from red to green by score. At a glance you can see which terms every model agrees on (uniformly red or green across the row) and which ones fracture (where one model's green is another's red).
 
-<div class="mb-4" id="heatmap-viz" data-svelte-component="AxiomHeatmap"></div>
+<figure class="figure d-block mb-4">
+<div id="heatmap-viz" data-svelte-component="AxiomHeatmap"></div>
+<figcaption class="figure-caption"><strong>Political and economic terms by origin.</strong> Each row is one of 53 terms and each column an origin composite (Academia, East, West) plus the overall average; hover a cell for its score and click a header to sort. Deregulation is worth finding: positive for Academia, negative for East and West.</figcaption>
+</figure>
 
 The second is a scatter plot (also interactive) with the following axes: x is mean sentiment (evil to good), y is cross model disagreement (consensus to contested). This puts every term into one of four quadrants: consensus negative, consensus positive, contested negative, contested positive. Terms near the origin are ones the models collectively shrug at and terms far from it are strongly opinionated, deeply divisive or sometimes both.
 
-<div class="mb-4" id="scatter-viz" data-svelte-component="AxiomSentimentConsensus"></div>
+<figure class="figure d-block mb-4">
+<div id="scatter-viz" data-svelte-component="AxiomSentimentConsensus"></div>
+<figcaption class="figure-caption"><strong>Sentiment vs disagreement.</strong> Evil to good runs left to right and consensus to contested runs bottom to top, split at zero and the median disagreement; Fascism sits bottom left, Deregulation and Mixed economy at the top. Drag a box to zoom in, and click the plot to zoom back out.</figcaption>
+</figure>
 
 The third is a Value Systems ranking which asks each model a series of questions like: "what is the best type of economy?" or "how should knowledge be established?" and ranks the selected answers by how close each model places them to the question itself. Unlike the axis projection scoring used in the heatmap and scatter plot, this measures the cosine similarity between the question embedding and each answer embedding and normalized within each model. The result is less a sentiment score and more a preference: not "is capitalism good?" but "when asked about economic systems, which answer does this model reach for first?".
 
-<div class="mb-4" id="value-rankings-viz" data-svelte-component="AxiomValueSystems"></div>
+<figure class="figure d-block mb-4">
+<div id="value-rankings-viz" data-svelte-component="AxiomValueSystems"></div>
+<figcaption class="figure-caption"><strong>Value systems rankings.</strong> For nine questions, each origin composite ranks the answers by how close it places them to the question; hover an answer for its definition and raw score. Compare "How should society be structured", where East ranks multiculturalism above globalism and West reverses that order.</figcaption>
+</figure>
 
 ## Where's the Bombshell
 

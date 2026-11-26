@@ -279,7 +279,7 @@ So, say your program doesn't crash and the output looks correct... but it's slow
 Our first profiling tool is a Flame Graph, which is used to identify performance (CPU) bottle necks. There's also a variation called a Flame Chart:
 
 <div class="table-responsive">
-  <table class="table table-striped align-middle">
+  <table class="table table-bordered table-paper align-middle">
     <thead>
       <tr>
         <th scope="col"></th>
@@ -401,7 +401,7 @@ debugging. **So, don't be too proud to use the tools you have for the job.**
 ## Summary
 
 <div class="table-responsive">
-  <table class="table table-striped align-middle">
+  <table class="table table-bordered table-paper align-middle">
     <thead>
       <tr>
         <th scope="col">Level</th>
