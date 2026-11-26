@@ -1,6 +1,6 @@
 {% comment %}
   A project's artifacts: the demo as the one prominent card (it downloads a
-  model, so its note stays visible), then the other links as one compact row.
+  model, so its note stays visible), then the other links as one ruled strip.
 {% endcomment %}
 {% if page.demo_url %}
 <a class="callout-card d-block mb-4" href="{{ page.demo_url | escape }}">
@@ -11,10 +11,10 @@
 {% endif %}
 
 {% if page.paper_url or page.gh_url or page.weights_url or page.yt_id %}
-<ul class="project-links list-unstyled d-flex flex-wrap column-gap-4 row-gap-2 mb-5">
-  {% if page.paper_url %}<li><a class="link-ui fw-medium" href="{{ page.paper_url | escape }}">Paper (PDF)&nbsp;&#8599;</a></li>{% endif %}
-  {% if page.gh_url %}<li><a class="link-ui fw-medium" href="{{ page.gh_url | escape }}">Code&nbsp;&#8599;</a></li>{% endif %}
-  {% if page.weights_url %}<li><a class="link-ui fw-medium" href="{{ page.weights_url | escape }}">Weights&nbsp;&#8599;</a></li>{% endif %}
-  {% if page.yt_id %}<li><a class="link-ui fw-medium" href="https://youtu.be/{{ page.yt_id }}">Video&nbsp;&#8599;</a></li>{% endif %}
+<ul class="project-links">
+  {% if page.paper_url %}<li><a href="{{ page.paper_url | escape }}">Paper&nbsp;&#8599;</a></li>{% endif %}
+  {% if page.gh_url %}<li><a href="{{ page.gh_url | escape }}">Code&nbsp;&#8599;</a></li>{% endif %}
+  {% if page.weights_url %}<li><a href="{{ page.weights_url | escape }}">Weights&nbsp;&#8599;</a></li>{% endif %}
+  {% if page.yt_id %}<li><a href="https://youtu.be/{{ page.yt_id }}">Video&nbsp;&#8599;</a></li>{% endif %}
 </ul>
 {% endif %}

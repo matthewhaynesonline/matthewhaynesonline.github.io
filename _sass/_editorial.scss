@@ -621,14 +621,42 @@
   }
 }
 
-// Watch / Code callout cards
-.callout-cards {
+// Project artifact links: one mono line between hairline rules, read like
+// the metadata line under a paper title. Each dot trails its item, so a
+// line that wraps on a phone never starts with a stray dot.
+.project-links {
   display: flex;
-  gap: 16px;
-  margin: 36px 0;
   flex-wrap: wrap;
+  align-items: center;
+  row-gap: 6px;
+  list-style: none;
+  padding: 12px 0;
+  margin: 0 0 48px;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+
+  li {
+    display: flex;
+    align-items: center;
+  }
+
+  li:not(:last-child)::after {
+    content: "\00b7";
+    color: var(--text-muted);
+    padding: 0 14px;
+  }
+
+  a {
+    font-family: var(--font-mono);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+  }
 }
 
+// Demo callout card on project pages
 .callout-card {
   flex: 1 1 240px;
   border: 1px solid var(--border-hairline);
