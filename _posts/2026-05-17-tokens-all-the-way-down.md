@@ -96,6 +96,8 @@ text = processor.apply_chat_template(messages, tools=tools)
 
 `apply_chat_template` with a `tools=` argument looks like a legit API but all it's doing is building a string: a system prompt that describes the available tools in plain text and instructs the model how to respond. You _could_ even write it by hand:
 
+{% comment %} raw: Liquid would otherwise read the f-string's doubled braces as a template tag. {% endcomment %}
+{% raw %}
 ```python
 system_prompt = f"""You are an expert in composing functions.
 If you decide to invoke any of the function(s), you MUST put it in the JSON format of
@@ -105,6 +107,7 @@ Here is a list of functions in JSON format that you can invoke.
 {functions_definitions_string}
 """
 ```
+{% endraw %}
 
 That's it. The "tool schema" is just a JSON string in a system prompt. The model reads it like any other instruction and its response is just a string back: a function name and some arguments. Glorified string parsing, baby.
 
