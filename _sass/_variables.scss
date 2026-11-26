@@ -37,7 +37,7 @@ $link-color-dark: #f0707c;
 $link-hover-color-dark: #f0707c;
 
 // --- Type ---
-$font-family-serif: "Domine", Georgia, "Times New Roman", serif;
+$font-family-serif: "Newsreader", Georgia, "Times New Roman", serif;
 $font-family-monospace:
   "JetBrains Mono",
   ui-monospace,
@@ -57,7 +57,7 @@ $font-family-sans-serif:
   Arial,
   sans-serif;
 
-// Body copy stays sans for readability; Domine (the v1 serif) is reserved for
+// Body copy stays sans for readability; Newsreader is reserved for
 // display type, deks, and pull quotes (see _editorial.scss).
 $font-family-base: $font-family-sans-serif;
 $font-family-word-mark: "Dynalight", "Snell Roundhand", "Brush Script MT",

@@ -48,8 +48,8 @@
   --highlight: color-mix(in srgb, var(--accent) 7%, transparent);
 
   // --- Type ---
-  --font-display: "Domine", Georgia, "Times New Roman", serif;
-  --font-body: "Domine", Georgia, "Times New Roman", serif;
+  --font-display: "Newsreader", Georgia, "Times New Roman", serif;
+  --font-body: "Newsreader", Georgia, "Times New Roman", serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", Menlo, monospace;
   --font-script: "Dynalight", "Snell Roundhand", "Brush Script MT", cursive;
 
@@ -1038,11 +1038,10 @@
     height: 52px;
     font-size: 22px;
     letter-spacing: -0.03em;
-    // Domine's ascent outweighs its descent, so flex centering leaves the
-    // caps about 1px high; this padding moves the centered line down by
-    // half its height. Tuned by measuring the glyph box; re-measure if the
-    // serif changes.
-    padding-top: 2px;
+    // Newsreader's ascent outweighs its descent, so flex centering leaves
+    // the caps about 2.5px high (measured 16px above, 21px below); this
+    // padding moves the centered line down by half its height.
+    padding-top: 5px;
     background: var(--text-strong);
     color: var(--surface);
     text-decoration: none;
