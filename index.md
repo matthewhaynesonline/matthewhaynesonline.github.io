@@ -23,7 +23,7 @@ title: "Research and projects"
     {% if read_time < 1 %}{% assign read_time = 1 %}{% endif %}
     <div class="row g-4 g-md-5 align-items-center">
       <div class="col-md-6">
-        <a class="featured-title font-serif fw-semibold d-block" href="{{ post.url }}">{{ post.title }}</a>
+        <a class="featured-title font-serif fw-semibold d-block link-plain" href="{{ post.url }}">{{ post.title }}</a>
 
         <div class="t-meta mt-3">
           <span>{{ post.date | date: "%b %d, %Y" }}</span>

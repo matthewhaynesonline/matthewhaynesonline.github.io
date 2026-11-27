@@ -1,26 +1,26 @@
 /* Nightfall — Rouge/Jekyll syntax theme for SCSS (custom) */
 
 :root {
-  /* Warm ink, matching the Studio Haynes editorial palette */
-  --highlight-bg: #1c1b19;
-  --highlight-line-hl: #262420;
-  --highlight-text: #e6e1d6;
-  --highlight-muted: #6f6a5e;
-  --highlight-comment: #8a8375;
-  --highlight-keyword: #d98c4a;
-  --highlight-operator: #d98c4a;
-  --highlight-function: #7fb0d6;
-  --highlight-string: #c98f6a;
-  --highlight-number: #94b86a;
-  --highlight-constant: #94b86a;
-  --highlight-builtin: #94b86a;
-  --highlight-decorator: #dfb95e;
-  --highlight-exception: #df5247;
-  --highlight-tag: #d98c4a;
-  --highlight-punct: #b8b1a1;
+  /* Shared across light and dark page themes */
+  --highlight-bg: #1a1e22;
+  --highlight-line-hl: #222830;
+  --highlight-text: #e3e6e9;
+  --highlight-muted: #8999ad;
+  --highlight-comment: #94a3b7;
+  --highlight-keyword: #c6a0e8;
+  --highlight-operator: #ef9aa4;
+  --highlight-function: #a6d2f1;
+  --highlight-string: #f0b6c3;
+  --highlight-number: #b7b7f2;
+  --highlight-constant: #b7b7f2;
+  --highlight-builtin: #9cbdf4;
+  --highlight-decorator: #e9bcea;
+  --highlight-exception: #f0a2ae;
+  --highlight-tag: #ef9aa4;
+  --highlight-punct: #abb2bf;
   --highlight-error-fg: #ff6b6b;
   --highlight-error-bg: #2a1a1a;
-  --highlight-diff-del: #f38ba8;
+  --highlight-diff-del: #f2a0a8;
   --highlight-diff-del-bg: #2a1520;
   --highlight-diff-ins: #a6da95;
   --highlight-diff-ins-bg: #152a1e;

@@ -6,16 +6,16 @@
 
 :root {
   // --- Base: paper & slate ink (direction A) ---
-  --paper: #f6f5f1;
-  --paper-raised: #eae7df;
+  --paper: #{$body-bg};
+  --paper-raised: #{$body-secondary-bg};
   --ink: #22272b;
 
   // --- Neutrals (light); muted and faint clear 4.5:1 on paper and raised paper ---
   --neutral-700: #43484c;
   --neutral-600: #5f6468;
   --neutral-500: #63686c;
-  --line: #dddad2;
-  --line-strong: #cbc7bd;
+  --line: #{$border-color};
+  --line-strong: #c7c9c5;
 
   // --- Accent ---
   --red: #c42b3a;
@@ -26,7 +26,7 @@
   --slate-raised: #2c3238;
   --slate-line: #3a4147;
   --slate-line-strong: #4a535b;
-  --slate-ink: #f3f1ea;
+  --slate-ink: #{$body-color-dark};
   --slate-dek: #cdd0d2;
   --slate-muted: #a7acb0;
   --slate-faint: #959a9f;
@@ -65,6 +65,18 @@
   --shadow-pop: 0 30px 70px -20px rgba(0, 0, 0, 0.55);
 }
 
+// Bootstrap shares its light button variant across both themes.
+[data-bs-theme="light"] .btn-light {
+  @include button-variant(
+    $body-tertiary-bg,
+    $body-tertiary-bg,
+    $hover-background: shade-color($body-tertiary-bg, $btn-hover-bg-shade-amount),
+    $hover-border: shade-color($body-tertiary-bg, $btn-hover-border-shade-amount),
+    $active-background: shade-color($body-tertiary-bg, $btn-active-bg-shade-amount),
+    $active-border: shade-color($body-tertiary-bg, $btn-active-border-shade-amount)
+  );
+}
+
 [data-bs-theme="dark"] {
   --surface: var(--slate-bg);
   --surface-raised: var(--slate-raised);
@@ -80,6 +92,22 @@
   --accent: var(--red-bright);
   --accent-ink: var(--slate-bg);
   --highlight: color-mix(in srgb, var(--accent) 12%, transparent);
+}
+
+[data-bs-theme="dark"] [data-svelte-component] .card button.btn-light[class~="btn-sm"] {
+  --bs-btn-color: var(--text-strong);
+  --bs-btn-bg: var(--surface-raised);
+  --bs-btn-border-color: var(--border-control);
+  --bs-btn-hover-color: var(--bs-btn-color);
+  --bs-btn-hover-bg: color-mix(in srgb, var(--bs-btn-bg), var(--bs-btn-color) 10%);
+  --bs-btn-hover-border-color: var(--bs-btn-border-color);
+  --bs-btn-focus-shadow-rgb: var(--bs-body-color-rgb);
+  --bs-btn-active-color: var(--bs-btn-color);
+  --bs-btn-active-bg: var(--surface);
+  --bs-btn-active-border-color: var(--bs-btn-border-color);
+  --bs-btn-disabled-color: var(--bs-btn-color);
+  --bs-btn-disabled-bg: var(--bs-btn-bg);
+  --bs-btn-disabled-border-color: var(--bs-btn-border-color);
 }
 
 ::selection {
@@ -154,6 +182,18 @@
     font-size: 1.25rem;
     letter-spacing: -0.01em;
     line-height: 1.2;
+  }
+
+  @include media-breakpoint-down(sm) {
+    &:not(.masthead--home) .masthead-nav {
+      flex-basis: 100%;
+      flex-wrap: wrap;
+      order: 1;
+    }
+
+    .masthead-actions {
+      margin-left: auto;
+    }
   }
 }
 
@@ -483,12 +523,9 @@
 .featured-title {
   font-size: clamp(1.8rem, 3.4vw, 2.4rem);
   line-height: 1.15;
-  color: var(--accent);
-  text-decoration: none;
 
-  &:hover {
-    text-decoration: underline;
-    text-underline-offset: 3px;
+  .text-primary {
+    color: var(--accent) !important;
   }
 }
 
@@ -1081,7 +1118,7 @@ $hero-scrim: #0e0e12;
 }
 
 // =============================================================================
-// Listing pages (Posts / Essays)
+// Listing pages
 // =============================================================================
 
 .listing-header {
@@ -1104,6 +1141,27 @@ $hero-scrim: #0e0e12;
     font-size: 19px;
     color: var(--text-dek);
     font-style: italic;
+  }
+}
+
+.listing-header--ruled {
+  border-bottom: 1px solid var(--border-hairline);
+  margin-bottom: 28px;
+
+  @include media-breakpoint-up(md) {
+    margin-bottom: 38px;
+  }
+
+  h1 {
+    margin-bottom: 0;
+  }
+
+  + .index-list {
+    border-top: 0;
+
+    > li:first-child .index-row {
+      padding-top: 0;
+    }
   }
 }
 

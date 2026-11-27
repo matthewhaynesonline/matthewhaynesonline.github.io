@@ -1,37 +1,34 @@
 // =============================================================================
 // Studio Haynes — Bootstrap variable overrides
-// Direction A ("Paper"): warm paper ground and slate ink in light, the slate
-// ground in dark, one red accent. Raw palette values live in _editorial.scss
-// as CSS custom properties; these Bootstrap variables are kept in sync so BS
-// components and utilities blend in.
+// Shared palette values also feed the CSS custom properties in _editorial.scss.
 // =============================================================================
 
 // --- Accent ---
 $primary: #c42b3a;
 
 // --- Light: paper & slate ink ---
-$body-bg: #f6f5f1; // paper
+$body-bg: #f3f3f1; // paper
 $body-color: #22272b; // ink
 $body-secondary-color: #5f6468; // muted
 $body-tertiary-color: #63686c; // faint (4.5:1 on paper and raised paper)
 $body-emphasis-color: #22272b;
 
-$border-color: #dddad2; // rule
+$border-color: #dadbd7; // rule
 
 // Paper-toned subtle surfaces (cards, alerts, form controls, badges)
 $light: #eae7df;
 $dark: #22272b;
-$body-secondary-bg: #eae7df;
-$body-tertiary-bg: #f0eee8;
+$body-secondary-bg: #e9e9e6;
+$body-tertiary-bg: #eeefec;
 $body-secondary-bg-dark: #2c3238;
 $body-tertiary-bg-dark: #272c31;
 
 // --- Dark: slate ---
 $body-bg-dark: #22272b;
-$body-color-dark: #f3f1ea;
+$body-color-dark: #f1f1ef;
 $body-secondary-color-dark: #a7acb0;
 $body-tertiary-color-dark: #959a9f;
-$body-emphasis-color-dark: #f3f1ea;
+$body-emphasis-color-dark: $body-color-dark;
 $border-color-dark: #3a4147;
 $link-color-dark: #f0707c;
 $link-hover-color-dark: #f0707c;

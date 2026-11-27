@@ -1,9 +1,10 @@
 ---
 layout: default
 title: "Essays"
+ruled_heading: true
 ---
 
-<ul class="index-list mt-4">
+<ul class="index-list">
   {% assign essays = site.essays | sort: 'date' | reverse %}
   {% for post in essays %}
     <li>

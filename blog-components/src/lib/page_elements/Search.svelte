@@ -11,7 +11,7 @@
     excerpt?: string;
   }
 
-  let { jsonUrl = "/search.json" } = $props();
+  let { jsonUrl }: { jsonUrl?: string } = $props();
 
   const fuseOptions = {
     isCaseSensitive: false,
@@ -37,7 +37,11 @@
 
   onMount(async () => {
     try {
-      const response = await fetch(jsonUrl);
+      const searchIndexUrl =
+        jsonUrl ??
+        document.querySelector<HTMLMetaElement>('meta[name="search-index-url"]')?.content ??
+        "/search.json";
+      const response = await fetch(searchIndexUrl);
       const data: SearchItem[] = await response.json();
 
       fuse = new Fuse(data, fuseOptions);
@@ -76,12 +80,18 @@
 
 <svelte:window onkeydown={handleGlobalKeydown} />
 
+{#snippet searchIcon()}
+  <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+    <path d="M11.742 10.344a6.5 6.5 0 1 0-1.397 1.398h-.001q.044.06.098.115l3.85 3.85a1 1 0 0 0 1.415-1.414l-3.85-3.85a1 1 0 0 0-.115-.1zM12 6.5a5.5 5.5 0 1 1-11 0 5.5 5.5 0 0 1 11 0" />
+  </svg>
+{/snippet}
+
 <button class="search-trigger" onclick={openModal} aria-label="Open search">
   <span class="search-trigger-full">
     Search
     <kbd>⌘K</kbd>
   </span>
-  <span class="search-trigger-glyph" aria-hidden="true">⌕</span>
+  <span class="search-trigger-icon">{@render searchIcon()}</span>
 </button>
 
 {#if showModal}
@@ -102,7 +112,7 @@
     >
       <div class="modal-content search-modal">
         <div class="search-modal-input">
-          <span class="search-modal-glyph" aria-hidden="true">⌕</span>
+          <span class="search-modal-icon">{@render searchIcon()}</span>
 
           <input
             use:autoFocus
@@ -167,6 +177,7 @@
 <style>
   /* --- Trigger --- */
   .search-trigger {
+    position: relative;
     display: inline-flex;
     align-items: center;
     /* Frosted surface chip (same treatment as the essay-hero meta chips)
@@ -208,16 +219,29 @@
     color: inherit;
   }
 
-  .search-trigger-glyph {
+  .search-trigger-icon {
     display: none;
-    font-size: 16px;
-    line-height: 1;
   }
 
-  @media (max-width: 575px) {
+  @media (min-width: 576px) {
+    /* Extend the hit area without resizing the visible search chip. */
+    .search-trigger::after {
+      content: "";
+      position: absolute;
+      inset-inline: 0;
+      top: 50%;
+      height: 44px;
+      transform: translateY(-50%);
+    }
+  }
+
+  @media (max-width: 575.98px) {
     .search-trigger {
+      justify-content: center;
+      width: 44px;
+      height: 44px;
       border: 0;
-      padding: 4px 6px;
+      padding: 0;
       color: var(--text-ui, #57544c);
     }
 
@@ -225,8 +249,8 @@
       display: none;
     }
 
-    .search-trigger-glyph {
-      display: inline;
+    .search-trigger-icon {
+      display: flex;
     }
   }
 
@@ -247,8 +271,9 @@
     border-bottom: 1px solid var(--border-hairline, #ddd6c8);
   }
 
-  .search-modal-glyph {
-    font-size: 19px;
+  .search-modal-icon {
+    display: flex;
+    flex: none;
     color: var(--text-faint, #9b958c);
   }
 
@@ -294,7 +319,8 @@
   }
 
   .search-result {
-    display: flex;
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
     align-items: center;
     gap: 14px;
     padding: 12px 14px;
@@ -308,6 +334,7 @@
   }
 
   .search-result-kind {
+    justify-self: start;
     font-family: var(--font-mono, monospace);
     font-size: 9.5px;
     letter-spacing: 0.1em;
@@ -322,11 +349,6 @@
   .search-result-kind--accent {
     color: var(--accent, #c4362b);
     border-color: var(--accent, #c4362b);
-  }
-
-  .search-result-main {
-    flex: 1;
-    min-width: 0;
   }
 
   .search-result-title {
