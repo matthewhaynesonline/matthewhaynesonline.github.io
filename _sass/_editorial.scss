@@ -185,7 +185,7 @@
   }
 
   @include media-breakpoint-down(sm) {
-    &:not(.masthead--home) .masthead-nav {
+    .masthead-nav {
       flex-basis: 100%;
       flex-wrap: wrap;
       order: 1;
