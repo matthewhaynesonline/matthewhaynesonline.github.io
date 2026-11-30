@@ -1,6 +1,8 @@
 ---
 layout: none
 ---
+{% comment %}Keep this call so each build validates all loaded writing.{% endcomment -%}
+{% include check_project_links.html -%}
 {% assign records = site.projects | concat: site.posts | concat: site.essays %}
 [
   {% for record in records %}

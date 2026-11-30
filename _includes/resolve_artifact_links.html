@@ -1,0 +1,41 @@
+{%- comment -%}
+  Resolve artifact links for document=page or a listing document.
+  A linked writing inherits each omitted key from its project. Set a key
+  to the exact string "none" to suppress it. Without project, "none" fails
+  the build. Images belong to the writing.
+  Jekyll 3 shares assignments with callers. Reserve the artifact_* names.
+{%- endcomment -%}
+{%- assign artifact_keys = "paper_url,gh_url,yt_id,weights_url,demo_url,demo_note,collection_url,gguf_url" | split: "," -%}
+{%- assign artifact_none = "none" -%}
+{%- assign artifact_page_keys = "" | split: "," -%}
+{%- for artifact_page_key in include.document -%}
+  {%- assign artifact_page_keys = artifact_page_keys | push: artifact_page_key -%}
+{%- endfor -%}
+{%- assign artifact_projects = nil -%}
+{%- assign artifact_project = nil -%}
+{%- if include.document.project -%}
+  {%- assign artifact_projects = site.projects | where: "slug", include.document.project -%}
+  {%- assign artifact_project = artifact_projects | first -%}
+{%- endif -%}
+{%- for artifact_key in artifact_keys -%}
+  {%- assign artifact_value = include.document[artifact_key] -%}
+  {%- if artifact_project -%}
+    {%- if artifact_page_keys contains artifact_key -%}
+      {%- if artifact_value == artifact_none -%}
+        {%- assign artifact_value = nil -%}
+      {%- endif -%}
+    {%- else -%}
+      {%- assign artifact_value = artifact_project[artifact_key] -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- case artifact_key -%}
+    {%- when "paper_url" -%}{%- assign artifact_paper_url = artifact_value -%}
+    {%- when "gh_url" -%}{%- assign artifact_gh_url = artifact_value -%}
+    {%- when "yt_id" -%}{%- assign artifact_yt_id = artifact_value -%}
+    {%- when "weights_url" -%}{%- assign artifact_weights_url = artifact_value -%}
+    {%- when "demo_url" -%}{%- assign artifact_demo_url = artifact_value -%}
+    {%- when "demo_note" -%}{%- assign artifact_demo_note = artifact_value -%}
+    {%- when "collection_url" -%}{%- assign artifact_collection_url = artifact_value -%}
+    {%- when "gguf_url" -%}{%- assign artifact_gguf_url = artifact_value -%}
+  {%- endcase -%}
+{%- endfor -%}

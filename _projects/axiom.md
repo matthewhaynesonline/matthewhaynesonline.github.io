@@ -11,13 +11,14 @@ gh_url: "https://github.com/matthewhaynesonline/Axiom"
 demo_url: "https://huggingface.co/spaces/matthewhaynesonline/axiom-explorer"
 demo_note: "Explore the Axiom results in your browser."
 yt_id: "xDg8kd9nopQ"
+collection_url: "https://huggingface.co/collections/matthewhaynesonline/axiom"
 ---
 
 ## The question
 
 Embedding models turn text into embeddings: geometric representations used in search and recommendation systems. Axiom asks how their representations of ideological terms relate to evaluative words and how those relationships differ between models. **Put simply: do likely cultural values of a models origin present in anyway the model's output?**
 
-The [interactive essay]({{ '/essays/do-models-dream.html' | relative_url }}) walks through semantic axis projection, normalization and the choices that shape the comparison. The [paper](https://github.com/matthewhaynesonline/Axiom/blob/main/paper/paper.pdf) and [Hugging Face collection](https://huggingface.co/collections/matthewhaynesonline/axiom) provide the accompanying research artifacts.
+The [interactive essay]({{ '/essays/do-models-dream.html' | relative_url }}) walks through semantic axis projection, normalization and the choices that shape the comparison. The [paper]({{ page.paper_url | escape }}) and [Hugging Face collection]({{ page.collection_url | escape }}) provide the accompanying research artifacts.
 
 ## Interpretation
 

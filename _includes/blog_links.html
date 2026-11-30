@@ -1,26 +1,35 @@
 {% comment %} A project's artifacts: the demo as the one prominent card (it
 downloads a model, so its note stays visible), then the other links as one ruled
-strip. {% endcomment %} {% if page.demo_url %}
-<a class="callout-card d-block mb-4" href="{{ page.demo_url | escape }}">
+strip. Pass companion_only=true (unquoted) for a Code and Video strip.
+Omission and all other values, including quoted "true", use the full set.
+{% endcomment %} {% include resolve_artifact_links.html document=page -%}
+{%- assign blog_links_paper_url = artifact_paper_url -%}
+{%- assign blog_links_weights_url = artifact_weights_url -%}
+{%- if include.companion_only == true -%}
+  {%- assign blog_links_paper_url = nil -%}
+  {%- assign blog_links_weights_url = nil -%}
+{%- endif -%}
+{%- if artifact_demo_url and include.companion_only != true %}
+<a class="callout-card d-block mb-4" href="{{ artifact_demo_url | escape }}">
   <div class="callout-kicker callout-kicker--accent">&#9654; Demo&nbsp;&#8599;</div>
   <!-- <div class="callout-title">Open the browser demo</div> -->
-  {% if page.demo_note %}
+  {% if artifact_demo_note %}
   <p class="small text-body-secondary mb-0 mt-2">
-    {{ page.demo_note | escape }}
+    {{ artifact_demo_note | escape }}
   </p>
   {% endif %}
 </a>
-{% endif %} {% if page.paper_url or page.gh_url or page.weights_url or
-page.yt_id %}
+{% endif %} {% if blog_links_paper_url or artifact_gh_url or blog_links_weights_url or
+artifact_yt_id %}
 <ul class="project-links">
-  {% if page.paper_url %}
-  <li><a href="{{ page.paper_url | escape }}">Paper&nbsp;&#8599;</a></li>
-  {% endif %} {% if page.gh_url %}
-  <li><a href="{{ page.gh_url | escape }}">Code&nbsp;&#8599;</a></li>
-  {% endif %} {% if page.weights_url %}
-  <li><a href="{{ page.weights_url | escape }}">Weights&nbsp;&#8599;</a></li>
-  {% endif %} {% if page.yt_id %}
-  <li><a href="https://youtu.be/{{ page.yt_id }}">Video&nbsp;&#8599;</a></li>
+  {% if blog_links_paper_url %}
+  <li><a href="{{ blog_links_paper_url | escape }}">Paper&nbsp;&#8599;</a></li>
+  {% endif %} {% if artifact_gh_url %}
+  <li><a href="{{ artifact_gh_url | escape }}">Code&nbsp;&#8599;</a></li>
+  {% endif %} {% if blog_links_weights_url %}
+  <li><a href="{{ blog_links_weights_url | escape }}">Weights&nbsp;&#8599;</a></li>
+  {% endif %} {% if artifact_yt_id %}
+  <li><a href="https://youtu.be/{{ artifact_yt_id }}">Video&nbsp;&#8599;</a></li>
   {% endif %}
 </ul>
 {% endif %}

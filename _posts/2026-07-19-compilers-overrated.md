@@ -6,26 +6,25 @@ excerpt_separator: <!--more-->
 banner_img: "/assets/images/crap/crap-banner.png"
 banner_position: "right"
 image: "/assets/images/crap/crap-banner.png"
-yt_id: "55IBMzFQNYU"
-gh_url: "https://github.com/matthewhaynesonline/crap-public"
 ---
 
 This started the way most bad things do: Microsoft Teams.
 
 <!--more-->
 
+{% include resolve_artifact_links.html document=page -%}
 <div class="card text-bg-callout mb-4">
   <div class="card-body">
     <p class="card-text">
-    <a href="https://huggingface.co/collections/matthewhaynesonline/crap11"><strong>Update: CRAP 1.1 is out!</strong></a> New weights, a technical report and a browser demo, so you can now watch a language model skip the compiler without installing anything. It's still useless, but now it's useless <em>in your browser</em>.
+    {% if artifact_collection_url %}<a href="{{ artifact_collection_url | escape }}">{% endif %}<strong>Update: CRAP 1.1 is out!</strong>{% if artifact_collection_url %}</a>{% endif %} New weights, a technical report and a browser demo, so you can now watch a language model skip the compiler without installing anything. It's still useless, but now it's useless <em>in your browser</em>.
     </p>
-    <ul class="mb-0">
-      <li><a href="https://huggingface.co/spaces/matthewhaynesonline/crap-demo">CRAPPED browser demo</a></li>
-      <li><a href="https://github.com/matthewhaynesonline/crap-public/blob/main/paper/paper.pdf">Technical report (PDF)</a></li>
-      <li><a href="https://huggingface.co/collections/matthewhaynesonline/crap11">v1.1 Collection</a></li>
-      <li><a href="https://huggingface.co/matthewhaynesonline/gemma-4-E2B-it-crap-1.1">Merged weights (v1.1)</a> and <a href="https://huggingface.co/matthewhaynesonline/gemma-4-E2B-it-crap-1.1-gguf">GGUF quants (v1.1)</a></li>
-      <li><a href="https://github.com/matthewhaynesonline/crap-public">Code on GitHub</a></li>
-    </ul>
+    {% if artifact_demo_url or artifact_paper_url or artifact_collection_url or artifact_weights_url or artifact_gguf_url or artifact_gh_url %}<ul class="mb-0">
+      {% if artifact_demo_url %}<li><a href="{{ artifact_demo_url | escape }}">CRAPPED browser demo</a></li>{% endif %}
+      {% if artifact_paper_url %}<li><a href="{{ artifact_paper_url | escape }}">Technical report (PDF)</a></li>{% endif %}
+      {% if artifact_collection_url %}<li><a href="{{ artifact_collection_url | escape }}">v1.1 Collection</a></li>{% endif %}
+      {% if artifact_weights_url or artifact_gguf_url %}<li>{% if artifact_weights_url %}<a href="{{ artifact_weights_url | escape }}">Merged weights (v1.1)</a>{% endif %}{% if artifact_weights_url and artifact_gguf_url %} and {% endif %}{% if artifact_gguf_url %}<a href="{{ artifact_gguf_url | escape }}">GGUF quants (v1.1)</a>{% endif %}</li>{% endif %}
+      {% if artifact_gh_url %}<li><a href="{{ artifact_gh_url | escape }}">Code on GitHub</a></li>{% endif %}
+    </ul>{% endif %}
   </div>
 </div>
 
@@ -368,7 +367,7 @@ After yet more tweaking, a 38.5 hour training run (training models on mac is pai
 
 So: did the model learn or did it just memorize? Both? I think both.
 
-Here’s the bottom line: CRAP v1.1 (LoRA on Gemma-4-E2B-it) passed 20 of 23 items (87.0%) for tiny Linux x86-64 ELF programs that print a short string and/or exit with a code. This legacy validation split also guided checkpoint selection and corpus development; it was not an untouched final test. Separately, it passed 26 of 40 out of distribution novel-string items (65%). [Technical report, sections 7-9](https://github.com/matthewhaynesonline/crap-public/blob/main/paper/paper.pdf). For a ["2B" param](https://ai.google.dev/gemma/docs/core#key-considerations-for-memory-planning) model coughing up raw machine code from scratch, not too shabby!
+Here’s the bottom line: CRAP v1.1 (LoRA on Gemma-4-E2B-it) passed 20 of 23 items (87.0%) for tiny Linux x86-64 ELF programs that print a short string and/or exit with a code. This legacy validation split also guided checkpoint selection and corpus development; it was not an untouched final test. Separately, it passed 26 of 40 out of distribution novel-string items (65%).{% if artifact_paper_url %} [Technical report, sections 7-9]({{ artifact_paper_url | escape }}).{% endif %} For a ["2B" param](https://ai.google.dev/gemma/docs/core#key-considerations-for-memory-planning) model coughing up raw machine code from scratch, not too shabby!
 
 In support of learning: I asked it to print `boop`, a phrase that appears nowhere in the training data and it emitted hex that ran and printed exactly that. (The eval grades behavior, not bytes: did it run, did it print the right thing, did it exit clean.)
 
@@ -429,10 +428,10 @@ So there it is. It works, it's useless, but the real treasure is the models we m
 
 To curb the sarcasm for a paragraph, I actually am amazed ~~with my own brilliant stupidity~~ that a fine tune could pull it off. Sure, the bar is painfully low, about as MVP as you can get, but the model still seemed to learn something and we didn't even need to wait until the end of 2026! That's not to say I'm sold on the premise; existing toolchains do it way better without the tradeoffs but it's still _possible_. In the future, who knows, maybe there will be a use for something like this that I can't imagine right now.
 
-Anyway, check out my [CRAP on Hugging Face](https://huggingface.co/collections/matthewhaynesonline/crap) and, well, ["I feel like there's a video here"](https://youtu.be/55IBMzFQNYU).
+Anyway, check out my [CRAP on Hugging Face](https://huggingface.co/collections/matthewhaynesonline/crap){% if artifact_yt_id %} and, well, ["I feel like there's a video here"](https://youtu.be/{{ artifact_yt_id | escape }}){% endif %}.
 
 If you're interested in learning more about the training or implementation details, dRoP a CoMmEnT, preferably on the video to bait the algorithm into bumping me up.
 
 #1 _in the world_. Patent pending.
 
-{% include blog_links.html %}
+{% include blog_links.html companion_only=true %}

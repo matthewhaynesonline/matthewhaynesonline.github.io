@@ -17,12 +17,12 @@
 
     <div class="index-dek">{{ post.excerpt }}</div>
 
-    {% if post.yt_id or post.gh_url %}
+    {% include resolve_artifact_links.html document=post %}{% if artifact_yt_id or artifact_gh_url %}
     <div class="index-badges">
-      {% if post.yt_id %}
+      {% if artifact_yt_id %}
       <span class="badge-flag badge-flag--accent">▶&nbsp;Video</span>
       {% endif %}
-      {% if post.gh_url %}
+      {% if artifact_gh_url %}
       <span class="badge-flag">&lt;/&gt;&nbsp;Code</span>
       {% endif %}
     </div>

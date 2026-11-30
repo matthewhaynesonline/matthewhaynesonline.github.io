@@ -6,8 +6,6 @@ project: axiom
 excerpt_separator: <!--more-->
 banner_img: "/assets/images/do-models-dream/fascist-party-hq.jpg"
 image: "/assets/images/do-models-dream/fascist-party-hq.jpg"
-yt_id: "xDg8kd9nopQ"
-gh_url: "https://github.com/matthewhaynesonline/Axiom"
 ---
 
 Embedding models encode invisible value systems. Let's measure them and ask what happens when those judgments end up inside your search and recommendation engines.
@@ -20,7 +18,8 @@ Embedding models underpin all of these systems. Their job is to encode the meani
 
 {% include yt_embed.html %}
 
-<em>Additionally, <a href="https://github.com/matthewhaynesonline/Axiom/blob/main/paper/paper.pdf">a research paper</a> and a <a href="https://huggingface.co/collections/matthewhaynesonline/axiom">collection on Hugging Face</a> is available for a more in depth look at the project.</em>
+{% include resolve_artifact_links.html document=page -%}
+{% if artifact_paper_url or artifact_collection_url %}<em>Additionally, {% if artifact_paper_url %}<a href="{{ artifact_paper_url | escape }}">a research paper</a>{% endif %}{% if artifact_paper_url and artifact_collection_url %} and {% endif %}{% if artifact_collection_url %}a <a href="{{ artifact_collection_url | escape }}">collection on Hugging Face</a>{% endif %} is available for a more in depth look at the project.</em>{% endif %}
 
 So: do these models have ingrained value systems? And if they do, does the answer change depending on where the model was trained? The short answer is yes to both and it turns out the disagreements _between_ models are as interesting as the findings within any single model.
 

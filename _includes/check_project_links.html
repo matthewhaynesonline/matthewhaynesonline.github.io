@@ -1,0 +1,48 @@
+{%- assign project_links_writings = site.posts | concat: site.essays -%}
+{%- assign project_links_suppression_aliases = "none,nil,null,false,no,off,~,n/a" | split: "," -%}
+{%- for project_links_writing in project_links_writings -%}
+  {%- include resolve_artifact_links.html document=project_links_writing -%}
+  {%- assign project_links_error = nil -%}
+  {%- if artifact_page_keys contains "project" -%}
+    {%- if artifact_project == nil or artifact_project.slug != project_links_writing.project or artifact_projects.size != 1 -%}
+      {%- capture project_links_error -%}
+        {{ project_links_writing.path }}: project must name one existing slug (got {{ project_links_writing.project | jsonify }})
+      {%- endcapture -%}
+    {%- endif -%}
+  {%- endif -%}
+  {%- if project_links_error == nil -%}
+    {%- for project_links_key in artifact_keys -%}
+      {%- unless artifact_page_keys contains project_links_key -%}
+        {%- continue -%}
+      {%- endunless -%}
+      {%- assign project_links_value = project_links_writing[project_links_key] -%}
+      {%- if project_links_value == artifact_none -%}
+        {%- unless artifact_project -%}
+          {%- capture project_links_error -%}
+            {{ project_links_writing.path }}: {{ project_links_key }} cannot be "{{ artifact_none }}" without project
+          {%- endcapture -%}
+        {%- endunless -%}
+      {%- elsif artifact_project -%}
+        {%- assign project_links_normalized_value = project_links_value | strip | downcase -%}
+        {%- assign project_links_json_prefix = project_links_value | jsonify | slice: 0, 1 -%}
+        {%- if project_links_json_prefix != '"' or project_links_normalized_value == "" or project_links_suppression_aliases contains project_links_normalized_value -%}
+          {%- capture project_links_error -%}
+            {{ project_links_writing.path }}: {{ project_links_key }} needs a value or the exact string "{{ artifact_none }}" (got {{ project_links_value | jsonify }})
+          {%- endcapture -%}
+        {%- endif -%}
+      {%- endif -%}
+      {%- if project_links_error == nil and artifact_project and project_links_value == artifact_project[project_links_key] -%}
+        {%- capture project_links_error -%}
+          {{ project_links_writing.path }}: omit duplicate {{ project_links_key }} to inherit it from {{ project_links_writing.project }}
+        {%- endcapture -%}
+      {%- endif -%}
+      {%- if project_links_error -%}
+        {%- break -%}
+      {%- endif -%}
+    {%- endfor -%}
+  {%- endif -%}
+  {%- if project_links_error -%}
+    {%- comment -%}The colon makes this an invalid Jekyll include name so the build fails.{%- endcomment -%}
+    {%- include {{ project_links_error }} -%}
+  {%- endif -%}
+{%- endfor -%}
