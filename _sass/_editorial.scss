@@ -94,6 +94,10 @@
   --highlight: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
+[data-bs-theme="dark"] [data-svelte-component] .card button.btn-outline-secondary {
+  --bs-btn-color: var(--text-ui);
+}
+
 [data-bs-theme="dark"] [data-svelte-component] .card button.btn-light[class~="btn-sm"] {
   --bs-btn-color: var(--text-strong);
   --bs-btn-bg: var(--surface-raised);
@@ -184,6 +188,16 @@
     line-height: 1.2;
   }
 
+  .masthead-nav .link-ui {
+    font-weight: 500;
+  }
+
+  .masthead-nav [aria-current] {
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.25em;
+  }
+
   @include media-breakpoint-down(sm) {
     .masthead-nav {
       flex-basis: 100%;
@@ -228,8 +242,9 @@
   }
 }
 
-// Homepage masthead: no wordmark (the hero is the wordmark), no rule
-.masthead--home {
+// Home and ruled listings already have a rule below their heading.
+.masthead--home,
+.masthead--unruled {
   border-bottom: 0;
 }
 
@@ -1122,7 +1137,7 @@ $hero-scrim: #0e0e12;
 // =============================================================================
 
 .listing-header {
-  padding: 48px 0 12px;
+  padding: 28px 0 12px;
 
   @include media-breakpoint-up(md) {
     padding: 72px 0 20px;

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   import { PROMPT, writePassage, meanGTest, type WrittenWord } from "./synthidPassage";
   /**
@@ -103,12 +104,14 @@
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center row-gap-2">
     <h5 class="mb-0 font-monospace">synthid watermarking</h5>
 
-    <div class="d-flex align-items-center wm-controls">
+    <div class="d-flex flex-wrap align-items-center wm-controls">
       <span class="wm-wordcount">word {step ? step.position + 1 : 0} / {words.length}</span>
-      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === -1} onclick={stepPrev} aria-label="Previous step">◀</button>
-      <button class="btn btn-sm btn-light rounded" disabled={done} onclick={stepNext} aria-label="Next step">▶</button>
-      <button class="btn btn-sm btn-outline-secondary" onclick={togglePlay}>{playing ? "⏸" : done ? "↻" : "▶ play"}</button>
-      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset">↺</button>
+      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === -1} onclick={stepPrev} aria-label="Previous step"><ControlIcon name="previous" /></button>
+      <button class="btn btn-sm btn-light rounded" disabled={done} onclick={stepNext} aria-label="Next step"><ControlIcon name="next" /></button>
+      <button class="btn btn-sm btn-outline-secondary" onclick={togglePlay} aria-label={playing ? "Pause" : done ? "Replay" : "Play"}>
+        <ControlIcon name={playing ? "pause" : done ? "replay" : "play"} />{#if !playing && !done} play{/if}
+      </button>
+      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset"><ControlIcon name="reset" /></button>
     </div>
   </div>
 
@@ -173,6 +176,7 @@
   }
 
   .wm-controls {
+    max-width: 100%;
     gap: 0.4rem;
     flex-shrink: 0;
     white-space: nowrap;
@@ -306,6 +310,13 @@
     margin-left: auto;
     font-size: 0.72rem;
     color: var(--text-faint, var(--bs-secondary-color));
+  }
+
+  @media (max-width: 575.98px) {
+    .wm-mean-line,
+    .wm-mean-note {
+      display: block;
+    }
   }
 
   .wm-sep {

@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   /**
    * SynthID-Text Tournament sampling — the core generation mechanism, stepped.
@@ -238,8 +239,8 @@
     <h5 class="mb-0 font-monospace">tournament sampling</h5>
 
     <div class="d-flex align-items-center wm-controls">
-      <button class="btn btn-sm btn-light rounded" disabled={atStart} onclick={prev} aria-label="Previous step">◀</button>
-      <button class="btn btn-sm btn-light rounded" disabled={atEnd} onclick={next} aria-label="Next step">▶</button>
+      <button class="btn btn-sm btn-light rounded" disabled={atStart} onclick={prev} aria-label="Previous step"><ControlIcon name="previous" /></button>
+      <button class="btn btn-sm btn-light rounded" disabled={atEnd} onclick={next} aria-label="Next step"><ControlIcon name="next" /></button>
     </div>
   </div>
 
@@ -254,8 +255,8 @@
         <button class="wm-seg-btn" class:on={numEntrants === 2} onclick={() => setEntrants(2)}>2 slots</button>
         <button class="wm-seg-btn" class:on={numEntrants === 4} onclick={() => setEntrants(4)}>4 slots</button>
       </div>
-      <button class="wm-ghost" onclick={redraw} title="Re-run the lottery at this position">↻ redraw</button>
-      <button class="wm-ghost" onclick={newPosition} title="New context - re-keys every g-score">⏭ new position</button>
+      <button class="wm-ghost" onclick={redraw} title="Re-run the lottery at this position"><ControlIcon name="replay" /> redraw</button>
+      <button class="wm-ghost" onclick={newPosition} title="New context - re-keys every g-score"><ControlIcon name="skip" /> new position</button>
       <span class="wm-ctx font-monospace">seed: “{CONTEXT_WORD[entropy]}” · ctx {context}</span>
     </div>
 
@@ -481,6 +482,16 @@
 
   .wm-pip-line.pdone {
     background: color-mix(in srgb, var(--accent, #c4362b) 40%, transparent);
+  }
+
+  @media (max-width: 575.98px) {
+    .wm-pip-label {
+      font-size: clamp(0.625rem, 2.9vw, 0.7rem);
+    }
+
+    .wm-pip-line {
+      min-width: 0.2rem;
+    }
   }
 
   .wm-blurb {

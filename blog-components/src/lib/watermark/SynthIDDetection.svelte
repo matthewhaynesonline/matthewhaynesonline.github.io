@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   import {
     PROMPT,
@@ -91,12 +92,14 @@
   <div class="card-header d-flex flex-wrap justify-content-between align-items-center row-gap-2">
     <h5 class="mb-0 font-monospace">is it watermarked? · synthid test</h5>
 
-    <div class="d-flex align-items-center wm-controls">
+    <div class="d-flex flex-wrap align-items-center wm-controls">
       <span class="wm-wordcount">word {scoredCount} / {words.length}</span>
-      <button class="btn btn-sm btn-light rounded" disabled={scoredCount === 0} onclick={stepPrev} aria-label="Previous word">◀</button>
-      <button class="btn btn-sm btn-light rounded" disabled={done} onclick={stepNext} aria-label="Next word">▶</button>
-      <button class="btn btn-sm btn-outline-secondary" onclick={togglePlay}>{playing ? "⏸" : done ? "↻" : "▶ play"}</button>
-      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset">↺</button>
+      <button class="btn btn-sm btn-light rounded" disabled={scoredCount === 0} onclick={stepPrev} aria-label="Previous word"><ControlIcon name="previous" /></button>
+      <button class="btn btn-sm btn-light rounded" disabled={done} onclick={stepNext} aria-label="Next word"><ControlIcon name="next" /></button>
+      <button class="btn btn-sm btn-outline-secondary" onclick={togglePlay} aria-label={playing ? "Pause" : done ? "Replay" : "Play"}>
+        <ControlIcon name={playing ? "pause" : done ? "replay" : "play"} />{#if !playing && !done} play{/if}
+      </button>
+      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset"><ControlIcon name="reset" /></button>
     </div>
   </div>
 
@@ -195,6 +198,7 @@
   }
 
   .wm-controls {
+    max-width: 100%;
     gap: 0.4rem;
     flex-shrink: 0;
     white-space: nowrap;
@@ -372,6 +376,38 @@
     color: var(--text-muted, var(--bs-secondary-color));
     padding-top: 0.3rem;
     white-space: nowrap;
+  }
+
+  @media (max-width: 575.98px) {
+    .wm-recipe-half {
+      width: 100%;
+    }
+
+    .wm-ing-word,
+    .wm-ing-hash {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+
+    .wm-ing-word .wm-ing-val,
+    .wm-ing-hash .wm-ing-val {
+      min-width: 0;
+      width: 100%;
+      overflow-wrap: anywhere;
+      white-space: normal;
+    }
+
+    .wm-ing-hash .wm-ing-val {
+      padding-inline: 0.3rem;
+    }
+
+    .wm-ing-g {
+      max-width: min-content;
+    }
+
+    .wm-ing-cap {
+      text-align: center;
+    }
   }
 
   .wm-recipe-note {

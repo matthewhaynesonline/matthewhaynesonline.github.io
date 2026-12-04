@@ -111,6 +111,7 @@ Crony capitalism,political_economic,composite_judgement_average,composite_positi
 {#snippet sortHeader(columnId: string, label: string, extraClass: string = "")}
   <th
     scope="col"
+    aria-sort={sortColumn === columnId ? (sortDesc ? "descending" : "ascending") : undefined}
     class="cursor-pointer {config.theme.headingCssClasses} {extraClass}"
     onclick={() => doChangeSort(columnId)}
   >

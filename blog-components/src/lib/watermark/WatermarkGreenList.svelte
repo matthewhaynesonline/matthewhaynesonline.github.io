@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   /**
    * Green-list watermarking — the core generation mechanism, stepped.
@@ -166,27 +167,27 @@
 </script>
 
 <div class="card wm-card" use:arrowNav={{ prev, next }}>
-  <div class="card-header d-flex justify-content-between align-items-center">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h5 class="mb-0 font-monospace">green-list watermarking</h5>
 
-    <div class="d-flex align-items-center wm-controls">
+    <div class="d-flex flex-wrap align-items-center wm-controls">
       <span class="wm-wordcount">word {wordIndex + 1} / {script.length}</span>
 
       <button
         class="btn btn-sm btn-light rounded"
         disabled={atStart}
         onclick={prev}
-        aria-label="Previous step">◀</button
+        aria-label="Previous step"><ControlIcon name="previous" /></button
       >
 
       <button
         class="btn btn-sm btn-light rounded"
         disabled={atEnd}
         onclick={next}
-        aria-label="Next step">▶</button
+        aria-label="Next step"><ControlIcon name="next" /></button
       >
 
-      <button class="btn btn-sm btn-outline-secondary" onclick={reset}>↺</button>
+      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset"><ControlIcon name="reset" /></button>
     </div>
   </div>
 

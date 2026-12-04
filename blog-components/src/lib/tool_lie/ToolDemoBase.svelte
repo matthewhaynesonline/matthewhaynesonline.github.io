@@ -1,6 +1,7 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
 
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { HeadlessTypewriter } from "./typewriter.svelte";
   import { sleep } from "./utils";
 
@@ -132,7 +133,7 @@
         {#if currentStep >= maxStep}
           <button
             class="btn btn-sm bt-outline-light border-none"
-            onclick={reset}>↺ Reset</button
+            onclick={reset}><ControlIcon name="reset" /> Reset</button
           >
         {/if}
 
@@ -144,7 +145,7 @@
           }}
           aria-label="Previous step"
         >
-          ◀
+          <ControlIcon name="previous" />
         </button>
 
         <button
@@ -155,7 +156,7 @@
           }}
           aria-label="Next step"
         >
-          ▶
+          <ControlIcon name="next" />
         </button>
       </div>
     </div>
@@ -193,7 +194,7 @@
         >
           {#if currentStep === Step.Start}
             <span class="text-body-tertiary fst-italic">
-              Hit ▶ to begin the demo...
+              Hit <ControlIcon name="play" /> to begin the demo...
             </span>
           {:else}
             {typewriter.text}<span class="cursor">|</span>
@@ -206,7 +207,7 @@
           onclick={run}
           aria-label="Send"
         >
-          ▶
+          <ControlIcon name="play" />
         </button>
       </div>
     {:else}

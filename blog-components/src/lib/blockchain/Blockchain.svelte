@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   /**
    * Blockchain, high level: step through adding blocks to a chain.
    *
@@ -65,18 +66,18 @@
 </script>
 
 <div class="card wm-card" use:arrowNav={{ prev, next }}>
-  <div class="card-header d-flex justify-content-between align-items-center">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h5 class="mb-0 font-monospace">blockchain</h5>
 
     <div class="d-flex align-items-center bc-controls">
       <span class="bc-count font-monospace">blocks {count} / {chain.length}</span>
-      <button class="btn btn-sm btn-light rounded" disabled={count <= 1} onclick={prev} aria-label="Remove block">◀</button>
-      <button class="btn btn-sm btn-light rounded" disabled={count >= chain.length} onclick={next} aria-label="Add block">▶</button>
-      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset">↺</button>
+      <button class="btn btn-sm btn-light rounded" disabled={count <= 1} onclick={prev} aria-label="Remove block"><ControlIcon name="previous" /></button>
+      <button class="btn btn-sm btn-light rounded" disabled={count >= chain.length} onclick={next} aria-label="Add block"><ControlIcon name="next" /></button>
+      <button class="btn btn-sm btn-outline-secondary" onclick={reset} aria-label="Reset"><ControlIcon name="reset" /></button>
     </div>
   </div>
 
-  <div class="card-body">
+  <div class="card-body overflow-x-auto">
     <div class="bc-chain">
       {#each chain as block, i}
         {@const added = i < count}
@@ -124,7 +125,7 @@
 
   .bc-chain {
     display: grid;
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: repeat(3, minmax(8rem, 1fr));
     gap: 1rem 2rem;
   }
 

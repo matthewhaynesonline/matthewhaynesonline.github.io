@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   /**
    * Tournament sampling — quality preserved, yet detectable (the aggregate).
@@ -165,8 +166,8 @@
   <div class="card-header d-flex justify-content-between align-items-center">
     <h5 class="mb-0 font-monospace">preserved, yet detectable</h5>
     <div class="d-flex align-items-center wm-controls">
-      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === 0} onclick={() => stepIdx--} aria-label="Fewer trials">◀</button>
-      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === STEPS.length - 1} onclick={() => stepIdx++} aria-label="More trials">▶</button>
+      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === 0} onclick={() => stepIdx--} aria-label="Fewer trials"><ControlIcon name="previous" /></button>
+      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === STEPS.length - 1} onclick={() => stepIdx++} aria-label="More trials"><ControlIcon name="next" /></button>
     </div>
   </div>
 

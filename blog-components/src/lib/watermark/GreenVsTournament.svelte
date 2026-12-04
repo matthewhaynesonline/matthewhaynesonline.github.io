@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   /**
    * Green boosting vs Tournament sampling — the "in plain terms" contrast.
    *
@@ -73,7 +74,7 @@
 <div class="card wm-card">
   <div class="card-header d-flex justify-content-between align-items-center">
     <h5 class="mb-0 font-monospace">colors vs numbers</h5>
-    <button class="btn btn-sm btn-outline-secondary" onclick={() => seed++}>↻ reseed</button>
+    <button class="btn btn-sm btn-outline-secondary" onclick={() => seed++}><ControlIcon name="replay" /> reseed</button>
   </div>
 
   <div class="card-body">

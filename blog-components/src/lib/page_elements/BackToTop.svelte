@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   let { scrollToTopCallback = null } = $props();
 
   const scrollTopOptions: ScrollToOptions = {
@@ -16,7 +17,7 @@
   }
 </script>
 
-<a class="back-to-top" href="#top" onclick={scrollToTop}> ↑ Back to top </a>
+<a class="back-to-top" href="#top" onclick={scrollToTop}><ControlIcon name="up" /> Back to top</a>
 
 <style>
   .back-to-top {

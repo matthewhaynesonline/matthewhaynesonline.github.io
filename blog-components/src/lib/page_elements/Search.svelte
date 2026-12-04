@@ -2,6 +2,8 @@
   import { onMount } from "svelte";
   import Fuse from "fuse.js";
 
+  import ControlIcon from "../ui/ControlIcon.svelte";
+
   interface SearchItem {
     title: string;
     url: string;
@@ -148,7 +150,7 @@
                   <span class="search-result-meta">{item.date}</span>
                 </span>
 
-                <span class="search-result-enter" aria-hidden="true">↵</span>
+                <span class="search-result-enter" aria-hidden="true"><ControlIcon name="enter" /></span>
               </a>
             {:else}
               <div class="search-no-results">
@@ -159,7 +161,7 @@
         {/if}
 
         <div class="search-modal-footer">
-          <span><kbd>↵</kbd> open</span>
+          <span><kbd>Enter</kbd> open</span>
           <span><kbd>esc</kbd> close</span>
 
           {#if hasQuery}
@@ -279,6 +281,7 @@
 
   .search-modal-input input {
     flex: 1;
+    min-width: 0;
     border: 0;
     outline: none;
     background: transparent;

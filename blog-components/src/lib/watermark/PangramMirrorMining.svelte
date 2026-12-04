@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   /**
    * Pangram-style post-hoc detection — how a trained classifier is built.
@@ -131,7 +132,7 @@
 </script>
 
 <div class="card wm-card" use:arrowNav={{ prev: stepPrev, next: stepNext }}>
-  <div class="card-header d-flex justify-content-between align-items-center">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h5 class="mb-0 font-monospace">post-hoc detection · Pangram-style</h5>
     <div class="wm-seg">
       <button class="wm-seg-btn" class:on={panel === "pairs"} onclick={() => (panel = "pairs")}>mirror pairs</button>
@@ -202,9 +203,12 @@
 
       <!-- controls -->
       <div class="wm-mine-controls d-flex flex-wrap align-items-center">
-        <button class="btn btn-sm btn-light rounded" disabled={round === 0} onclick={() => (round = Math.max(0, round - 1))} aria-label="Previous round">◀</button>
-        <button class="btn btn-sm btn-light rounded" disabled={lastRound} onclick={() => (round = Math.min(FP_RATES.length - 1, round + 1))} aria-label="Next round">▶</button>
-        <button class="btn btn-sm btn-outline-secondary" onclick={togglePlay}>{playing ? "⏸ pause" : lastRound ? "↻ replay" : "▶ play rounds"}</button>
+        <button class="btn btn-sm btn-light rounded" disabled={round === 0} onclick={() => (round = Math.max(0, round - 1))} aria-label="Previous round"><ControlIcon name="previous" /></button>
+        <button class="btn btn-sm btn-light rounded" disabled={lastRound} onclick={() => (round = Math.min(FP_RATES.length - 1, round + 1))} aria-label="Next round"><ControlIcon name="next" /></button>
+        <button class="btn btn-sm btn-outline-secondary" onclick={togglePlay}>
+          <ControlIcon name={playing ? "pause" : lastRound ? "replay" : "play"} />
+          {playing ? "pause" : lastRound ? "replay" : "play rounds"}
+        </button>
         <span class="wm-corpus-toggle">
           {#each CORPORA as c, i}<button class="wm-mini" class:on={i === corpusIdx} onclick={() => (corpusIdx = i)}>{c.label}</button>{/each}
         </span>
@@ -230,6 +234,7 @@
 
   .wm-seg {
     display: inline-flex;
+    max-width: 100%;
     border: 1px solid var(--border-control, var(--bs-border-color));
     border-radius: 999px;
     overflow: hidden;
@@ -364,6 +369,12 @@
     grid-template-columns: repeat(25, 1fr);
     gap: 3px;
     margin-bottom: 0.6rem;
+  }
+
+  @media (max-width: 575.98px) {
+    .wm-corpus {
+      grid-template-columns: repeat(15, minmax(0, 1fr));
+    }
   }
 
   .wm-doc-cell {

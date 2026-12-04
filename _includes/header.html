@@ -1,15 +1,19 @@
 {% assign masthead_class = include.masthead_class | default: "" %}
-<header class="masthead {{ masthead_class }}">
+{% assign current_section = page.collection %}
+{% if page.layout == "blog" %}{% assign current_section = "posts" %}{% endif %}
+<header class="masthead {{ masthead_class }}{% if page.ruled_heading %} masthead--unruled{% endif %}">
   <div class="page-frame d-flex flex-wrap align-items-center column-gap-2 column-gap-sm-4 row-gap-2 py-3">
     {% unless include.hide_brand %}
     <a class="masthead-brand font-serif fw-semibold link-plain" href="/">Matthew Haynes</a>
     {% endunless %}
 
-    <nav class="masthead-nav d-flex flex-sm-wrap align-items-center column-gap-2 column-gap-sm-4 row-gap-1 me-auto" aria-label="Main">
-      <a class="link-ui small fw-medium" href="{{ '/essays.html' | relative_url }}">Essays</a>
-      <a class="link-ui small fw-medium" href="{{ '/projects.html' | relative_url }}">Projects</a>
-      <a class="link-ui small fw-medium" href="{{ '/posts.html' | relative_url }}">Posts</a>
-      <a class="link-ui small fw-medium" href="{{ '/about.html' | relative_url }}">About</a>
+    <nav class="masthead-nav d-flex flex-sm-wrap align-items-center column-gap-3 column-gap-sm-4 row-gap-1 me-auto" aria-label="Main">
+      {% assign nav_labels = "Essays,Projects,Posts,About" | split: "," %}
+      {% for label in nav_labels %}
+      {% assign nav_section = label | downcase %}
+      {% assign nav_url = nav_section | prepend: "/" | append: ".html" %}
+      <a class="link-ui small py-1" href="{{ nav_url | relative_url }}"{% if page.url == nav_url %} aria-current="page"{% elsif current_section == nav_section %} aria-current="location"{% endif %}>{{ label }}</a>
+      {% endfor %}
     </nav>
 
     <div class="masthead-actions d-flex align-items-center gap-1 gap-sm-2">

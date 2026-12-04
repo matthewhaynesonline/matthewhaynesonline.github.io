@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import BackToTop from "./BackToTop.svelte";
 
   interface Heading {
@@ -110,7 +111,7 @@
     <details bind:this={detailsElement}>
       <summary>
         <span class="in-page-nav-title mobile-nav-title">{title}</span>
-        <span class="mobile-nav-icon">▾</span>
+        <span class="mobile-nav-icon"><ControlIcon name="sortDown" /></span>
       </summary>
 
       <div class="mobile-nav-dropdown">

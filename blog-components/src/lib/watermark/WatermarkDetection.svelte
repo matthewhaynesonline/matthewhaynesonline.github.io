@@ -1,4 +1,5 @@
 <script lang="ts">
+  import ControlIcon from "../ui/ControlIcon.svelte";
   import { arrowNav } from "./arrowNav";
   /**
    * Green-list detection — why "three-quarters green" stops being luck.
@@ -129,12 +130,12 @@
 </script>
 
 <div class="card wm-card" use:arrowNav={{ prev: stepPrev, next: stepNext }}>
-  <div class="card-header d-flex justify-content-between align-items-center">
+  <div class="card-header d-flex flex-wrap justify-content-between align-items-center gap-2">
     <h5 class="mb-0 font-monospace">is it watermarked? · green-list test</h5>
 
     <div class="d-flex align-items-center wm-controls">
-      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === 0} onclick={() => stepIdx--} aria-label="Fewer words">◀</button>
-      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === STEPS.length - 1} onclick={() => stepIdx++} aria-label="More words">▶</button>
+      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === 0} onclick={() => stepIdx--} aria-label="Fewer words"><ControlIcon name="previous" /></button>
+      <button class="btn btn-sm btn-light rounded" disabled={stepIdx === STEPS.length - 1} onclick={() => stepIdx++} aria-label="More words"><ControlIcon name="next" /></button>
     </div>
   </div>
 

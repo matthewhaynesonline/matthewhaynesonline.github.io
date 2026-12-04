@@ -63,7 +63,7 @@ title: "Research and projects"
 
     <ul class="list-unstyled mb-0">
       {% for post in site.posts limit:5 %}
-      <li class="post-row d-flex flex-wrap align-items-baseline column-gap-5 row-gap-1 py-3 border-bottom">
+      <li class="post-row d-flex flex-wrap align-items-baseline column-gap-5 row-gap-1 py-3{% unless forloop.last %} border-bottom{% endunless %}">
         <span class="post-row-date t-meta">{{ post.date | date: "%b %d, %Y" }}</span>
         <a class="post-row-title font-serif link-plain" href="{{ post.url }}">{{ post.title }}</a>
       </li>
