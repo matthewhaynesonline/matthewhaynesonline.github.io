@@ -20,7 +20,7 @@
     {% include resolve_artifact_links.html document=post %}{% if artifact_yt_id or artifact_gh_url %}
     <div class="index-badges">
       {% if artifact_yt_id %}
-      <span class="badge-flag badge-flag--accent">▶&nbsp;Video</span>
+      <span class="badge-flag badge-flag--accent">{% include icon.html name="play-fill" %}&nbsp;Video</span>
       {% endif %}
       {% if artifact_gh_url %}
       <span class="badge-flag">&lt;/&gt;&nbsp;Code</span>

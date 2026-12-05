@@ -11,7 +11,7 @@ Omission and all other values, including quoted "true", use the full set.
 {%- endif -%}
 {%- if artifact_demo_url and include.companion_only != true %}
 <a class="callout-card d-block mb-4" href="{{ artifact_demo_url | escape }}">
-  <div class="callout-kicker callout-kicker--accent">&#9654; Demo&nbsp;&#8599;</div>
+  <div class="callout-kicker callout-kicker--accent">{% include icon.html name="play-fill" %} Demo&nbsp;&#8599;</div>
   <!-- <div class="callout-title">Open the browser demo</div> -->
   {% if artifact_demo_note %}
   <p class="small text-body-secondary mb-0 mt-2">
